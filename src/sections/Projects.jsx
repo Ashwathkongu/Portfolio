@@ -1,411 +1,104 @@
-import { motion } from 'framer-motion'
-import { FaGithub, FaExternalLinkAlt, FaStar, FaRobot, FaBrain, FaFlask } from 'react-icons/fa'
+import { useRef, useState } from 'react'
+import { FiArrowLeft, FiArrowRight, FiBookOpen, FiLayers, FiMaximize } from 'react-icons/fi'
+import SectionHeading from '../components/SectionHeading'
 
-const Projects = () => {
-  const projects = [
-    {
-      id: 1,
-      title: 'Cattle Breed Prediction System',
-      description: 'AI-powered web application leveraging YOLOv8 for real-time cattle breed detection. Built with a scalable FastAPI backend and PostgreSQL database, featuring Ollama integration for advanced analytics.',
-      techStack: ['YOLOv8', 'FastAPI', 'PostgreSQL', 'React.js', 'Ollama'],
-      github: 'https://github.com/BHARANI259/cattle_breed',
-      featured: true,
-      accentColor: 'from-purple-500 to-pink-500',
-      tasks: [
-        'YOLOv8 model integration for breed detection',
-        'RESTful API design with FastAPI',
-        'Scalable database architecture',
-        'Real-time inference pipeline',
-      ],
-    },
-    {
-      id: 2,
-      title: 'Smart AI Notes Summarizer',
-      description: 'Offline NLP-based system for intelligent notes summarization with lightweight model implementation. Features advanced quiz generation, multimedia learning capabilities, and secure local processing.',
-      techStack: ['React.js', 'FastAPI', 'NLP', 'Python', 'JavaScript'],
-      github: 'https://github.com/AshwathNagarajan/AI-Notes-Generat',
-      featured: false,
-      accentColor: 'from-blue-500 to-cyan-500',
-      tasks: [
-        'NLP model optimization for offline use',
-        'Quiz generation algorithm',
-        'Multimedia integration',
-        'Lightweight inference',
-      ],
-    },
-    {
-      id: 3,
-      title: 'Gamified Learning Platform',
-      description: 'Offline-first gamified learning platform designed for rural education accessibility. Optimized for low-spec devices with poor connectivity, emphasizing user engagement and progressive learning.',
-      techStack: ['JavaScript', 'HTML', 'CSS', 'SVG', 'Offline-first Design'],
-      github: 'https://github.com/Dharunkumar0/funfinity/tree/main/',
-      featured: false,
-      accentColor: 'from-slate-300 to-white',
-      tasks: [
-        'Low-spec device optimization',
-        'Offline-first architecture',
-        'Gamification mechanics',
-        'Accessibility features',
-      ],
-    },
-  ]
-3
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
+const projects = [
+  {
+    id: 1,
+    title: 'Cattle Breed Prediction System',
+    description: 'AI-powered web application leveraging YOLOv8 for real-time cattle breed detection. Built with a scalable FastAPI backend and PostgreSQL database, featuring Ollama integration for advanced analytics.',
+    techStack: ['YOLOv8', 'FastAPI', 'PostgreSQL', 'React.js', 'Ollama'],
+    github: 'https://github.com/BHARANI259/cattle_breed',
+    tasks: [
+      'YOLOv8 model integration for breed detection',
+      'RESTful API design with FastAPI',
+      'Scalable database architecture',
+      'Real-time inference pipeline',
+    ],
+  },
+  {
+    id: 2,
+    title: 'Smart AI Notes Summarizer',
+    description: 'Offline NLP-based system for intelligent notes summarization with lightweight model implementation. Features advanced quiz generation, multimedia learning capabilities, and secure local processing.',
+    techStack: ['React.js', 'FastAPI', 'NLP', 'Python', 'JavaScript'],
+    github: 'https://github.com/AshwathNagarajan/AI-Notes-Generator',
+    tasks: [
+      'NLP model optimization for offline use',
+      'Quiz generation algorithm',
+      'Multimedia integration',
+      'Lightweight inference',
+    ],
+  },
+  {
+    id: 3,
+    title: 'Gamified Learning Platform',
+    description: 'Offline-first gamified learning platform designed for rural education accessibility. Optimized for low-spec devices with poor connectivity, emphasizing user engagement and progressive learning.',
+    techStack: ['JavaScript', 'HTML', 'CSS', 'SVG', 'Offline-first Design'],
+    github: 'https://github.com/Dharunkumar0/funfinity/tree/main/',
+    tasks: [
+      'Low-spec device optimization',
+      'Offline-first architecture',
+      'Gamification mechanics',
+      'Accessibility features',
+    ],
+  },
+]
+
+const illustrations = [FiMaximize, FiLayers, FiBookOpen]
+
+export default function Projects() {
+  const [index, setIndex] = useState(0)
+  const [direction, setDirection] = useState(1)
+  const start = useRef(null)
+  const project = projects[index]
+  const Icon = illustrations[index]
+
+  function move(step) {
+    setDirection(step)
+    setIndex((current) => (current + step + projects.length) % projects.length)
+  }
+  function keydown(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      move(event.key === 'ArrowLeft' ? -1 : 1)
+    }
+  }
+  function touchEnd(event) {
+    if (!start.current || event.touches.length) return
+    const point = event.changedTouches[0]
+    const x = point.clientX - start.current.x
+    const y = point.clientY - start.current.y
+    start.current = null
+    if (Math.abs(x) > Math.max(45, Math.abs(y) * 1.4)) move(x < 0 ? 1 : -1)
   }
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  }
-
-  return (
-    <section
-      id="projects"
-      className="relative min-h-screen py-20 px-4 sm:px-6 lg:px-8 flex items-center bg-transparent text-brand-text-primary -mb-px overflow-hidden"
-    >
-      {/* Section transition gradient overlay */}
-      <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-brand-accent/[0.01] via-brand-accent/[0.005] to-transparent pointer-events-none" />
-      {/* Background Gradient Glows */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 -right-40 w-96 h-96 bg-gradient-to-bl from-purple-500/10 to-transparent rounded-full blur-3xl" />
-        <div className="absolute bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-blue-500/5 to-transparent rounded-full blur-3xl" />
+  return <div className="room-inner inset">
+    <SectionHeading label="Project exhibition">My Works</SectionHeading>
+    <div className="exhibition" role="region" aria-label="Project exhibition" onKeyDown={keydown}
+      onTouchStart={(event) => {
+        const point = event.touches[0]
+        start.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null
+      }} onTouchEnd={touchEnd} onTouchCancel={() => { start.current = null }}>
+      <div className="exhibition-controls">
+        <button className="button" type="button" onClick={() => move(-1)}><FiArrowLeft aria-hidden="true" /> Previous</button>
+        <p className="exhibition-count" role="status" aria-label={`${project.title}, project ${index + 1} of ${projects.length}`}>{index + 1} / {projects.length}</p>
+        <button className="button" type="button" onClick={() => move(1)}>Next <FiArrowRight aria-hidden="true" /></button>
       </div>
-
-      <div className="max-w-7xl w-full mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ margin: '-50px' }}
-          className="mb-8 sm:mb-12 md:mb-16 text-center"
-        >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black mb-4 sm:mb-6 leading-tight">
-            Featured <span className="bg-gradient-to-r from-brand-accent to-blue-600 bg-clip-text text-transparent">Projects</span>
-          </h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="w-24 h-1.5 bg-gradient-to-r from-brand-accent to-blue-600 rounded-full mx-auto mb-6"
-            style={{ transformOrigin: 'center' }}
-          />
-          <p className="text-lg text-brand-text-muted">Building intelligent solutions with modern technologies and AI/ML expertise</p>
-        </motion.div>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ margin: '-100px' }}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mb-4 sm:mb-6 md:mb-8"
-        >
-          {projects.map((project) => (
-            <motion.div
-              key={project.id}
-              variants={itemVariants}
-              whileHover={{ y: -8, transition: { duration: 0.3 } }}
-              className={`group relative overflow-hidden portfolio-card-hover ${
-                project.featured
-                  ? 'lg:col-span-2 lg:row-span-2 portfolio-card-lg portfolio-card-featured'
-                  : 'portfolio-card-md'
-              }`}
-            >
-              {/* Glow Backdrop */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-              {/* Background Gradient Accent */}
-              <div
-                className={`absolute top-0 right-0 w-72 h-72 opacity-0 group-hover:opacity-20 transition-opacity duration-400 rounded-full blur-3xl bg-gradient-to-br ${project.accentColor}`}
-              />
-
-              {/* Content */}
-              <div className="relative h-full flex flex-col">
-                {project.featured && (
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 h-full">
-                    {/* Left Column: Content */}
-                    <div className="flex flex-col">
-                      {/* Featured Badge */}
-                      <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5 }}
-                        viewport={{ margin: '-50px' }}
-                        className="inline-flex items-center gap-2 mb-4 w-fit"
-                      >
-                        <FaStar className="text-brand-accent animate-pulse" size={16} />
-                        <span className="text-sm font-bold text-brand-accent uppercase tracking-wider">Featured</span>
-                      </motion.div>
-
-                      {/* Title */}
-                      <motion.h3
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                        viewport={{ margin: '-50px' }}
-                        className="font-black mb-4 text-brand-text-primary group-hover:text-brand-accent transition-colors duration-300 text-4xl"
-                      >
-                        {project.title}
-                      </motion.h3>
-
-                      {/* Description */}
-                      <motion.p
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 0.15 }}
-                        viewport={{ margin: '-50px' }}
-                        className="text-brand-text-secondary mb-6 leading-relaxed flex-grow text-lg"
-                      >
-                        {project.description}
-                      </motion.p>
-
-                      {/* Key Tasks/Features */}
-                      <div className="mb-8 space-y-2">
-                        {project.tasks.map((task, idx) => (
-                          <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, x: -10 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.2 + idx * 0.08 }}
-                            viewport={{ margin: '-50px' }}
-                            className="flex gap-2 text-sm text-brand-text-secondary hover:text-brand-text-primary transition-colors"
-                          >
-                            <span className="text-brand-accent mt-1 flex-shrink-0">→</span>
-                            <span>{task}</span>
-                          </motion.div>
-                        ))}
-                      </div>
-
-                      {/* Tech Stack */}
-                      <div className="mb-6 pb-6 border-t border-blue-500/50">
-                        <p className="text-xs font-bold text-brand-accent uppercase tracking-wider mb-3">Tech Stack</p>
-                        <div className="flex flex-wrap gap-2">
-                          {project.techStack.map((tech, idx) => (
-                            <motion.span
-                              key={idx}
-                              initial={{ opacity: 0, scale: 0.8 }}
-                              whileInView={{ opacity: 1, scale: 1 }}
-                              transition={{ delay: 0.25 + idx * 0.06 }}
-                              viewport={{ margin: '-50px' }}
-                              whileHover={{ scale: 1.08, backgroundColor: 'rgba(59, 130, 246, 0.1)' }}
-                              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-bg-primary border border-blue-500 hover:border-brand-accent/70 text-brand-text-secondary hover:text-brand-accent transition-all"
-                            >
-                              {tech}
-                            </motion.span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* CTA Buttons */}
-                      <div className="flex gap-3 mt-auto pt-4">
-                        <motion.a
-                          href={project.github}
-                          initial={{ opacity: 0, y: 10 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.3 }}
-                          viewport={{ margin: '-50px' }}
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          className="flex items-center gap-2 px-4 py-2.5 rounded-lg portfolio-button-secondary"
-                        >
-                          <FaGithub size={16} />
-                          GitHub
-                        </motion.a>
-                      </div>
-                    </div>
-
-                    {/* Right Column: Visual Icon */}
-                    <div className="hidden lg:flex items-center justify-center relative">
-                      {/* Background glow layers */}
-                      <motion.div
-                        animate={{
-                          scale: [1, 1.1, 1],
-                          opacity: [0.3, 0.5, 0.3],
-                        }}
-                        transition={{
-                          duration: 4,
-                          repeat: Infinity,
-                          ease: 'easeInOut',
-                        }}
-                        className={`absolute inset-0 bg-gradient-to-br ${project.accentColor} rounded-full blur-3xl opacity-20`}
-                      />
-
-                      {/* Main icon container */}
-                      <motion.div
-                        animate={{
-                          y: [0, -20, 0],
-                        }}
-                        transition={{
-                          duration: 4,
-                          repeat: Infinity,
-                          ease: 'easeInOut',
-                        }}
-                        className="relative z-10 flex items-center justify-center"
-                      >
-                        <motion.div
-                          animate={{ rotate: 360 }}
-                          transition={{
-                            duration: 20,
-                            repeat: Infinity,
-                            ease: 'linear',
-                          }}
-                          className="w-40 h-40 rounded-full border-2 border-brand-accent/30 flex items-center justify-center"
-                        >
-                          <motion.div
-                            animate={{ rotate: -360 }}
-                            transition={{
-                              duration: 20,
-                              repeat: Infinity,
-                              ease: 'linear',
-                            }}
-                            className="w-32 h-32 rounded-full border-2 border-brand-accent/50 flex items-center justify-center relative"
-                          >
-                            {/* Multiple rotating rings */}
-                            {project.id === 1 && (
-                              <>
-                                <FaBrain className="text-6xl text-brand-accent absolute" style={{ animation: 'pulse 2s infinite' }} />
-                                <motion.div
-                                  animate={{ rotate: 360 }}
-                                  transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-                                  className="absolute w-24 h-1 bg-gradient-to-r from-brand-accent to-transparent"
-                                />
-                              </>
-                            )}
-                            {project.id === 2 && (
-                              <FaRobot className="text-6xl text-brand-accent" style={{ animation: 'pulse 2s infinite' }} />
-                            )}
-                            {project.id === 3 && (
-                              <FaFlask className="text-6xl text-brand-accent" style={{ animation: 'pulse 2s infinite' }} />
-                            )}
-                          </motion.div>
-                        </motion.div>
-                      </motion.div>
-
-                      {/* Floating particles */}
-                      {[0, 1, 2].map((i) => (
-                        <motion.div
-                          key={i}
-                          animate={{
-                            x: [0, Math.cos(i * 120 * Math.PI / 180) * 40, 0],
-                            y: [0, Math.sin(i * 120 * Math.PI / 180) * 40, 0],
-                          }}
-                          transition={{
-                            duration: 4,
-                            repeat: Infinity,
-                            ease: 'easeInOut',
-                            delay: i * 0.3,
-                          }}
-                          className="absolute w-2 h-2 bg-brand-accent rounded-full opacity-60"
-                          style={{
-                            left: '50%',
-                            top: '50%',
-                            marginLeft: '-4px',
-                            marginTop: '-4px',
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {!project.featured && (
-                  <div className="flex flex-col">
-                    {/* Title */}
-                    <motion.h3
-                      initial={{ opacity: 0, y: 10 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, delay: 0.1 }}
-                      viewport={{ margin: '-50px' }}
-                      className="font-black mb-4 text-brand-text-primary group-hover:text-brand-accent transition-colors duration-300 text-2xl"
-                    >
-                      {project.title}
-                    </motion.h3>
-
-                    {/* Description */}
-                    <motion.p
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      transition={{ duration: 0.5, delay: 0.15 }}
-                      viewport={{ margin: '-50px' }}
-                      className="text-brand-text-secondary mb-6 leading-relaxed flex-grow text-base"
-                    >
-                      {project.description}
-                    </motion.p>
-
-                    {/* Tech Stack */}
-                    <div className="mb-6 pb-6 border-t border-blue-500/50">
-                      <p className="text-xs font-bold text-brand-accent uppercase tracking-wider mb-3">Tech Stack</p>
-                      <div className="flex flex-wrap gap-2">
-                        {project.techStack.map((tech, idx) => (
-                          <motion.span
-                            key={idx}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            transition={{ delay: 0.25 + idx * 0.06 }}
-                            viewport={{ margin: '-50px' }}
-                            whileHover={{ scale: 1.08, backgroundColor: 'rgba(59, 130, 246, 0.1)' }}
-                            className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-bg-primary border border-blue-500 hover:border-brand-accent/70 text-brand-text-secondary hover:text-brand-accent transition-all"
-                          >
-                            {tech}
-                          </motion.span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* CTA Buttons */}
-                    <div className="flex gap-3 mt-auto pt-4">
-                      <motion.a
-                        href={project.github}
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 }}
-                        viewport={{ margin: '-50px' }}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-accent/10 border border-blue-500 text-brand-accent hover:bg-brand-accent/20 transition-all font-semibold text-sm"
-                      >
-                        <FaGithub size={16} />
-                        GitHub
-                      </motion.a>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* CTA Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ margin: '-50px' }}
-          className="text-center pt-8"
-        >
-          <p className="text-brand-text-muted mb-6">Interested in more projects?</p>
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-lg bg-gradient-to-r from-brand-accent to-blue-900 hover:shadow-lg hover:shadow-brand-accent/50 transition-all font-bold text-brand-bg-primary"
-          >
-            Get in Touch
-            <FaExternalLinkAlt size={16} />
-          </motion.a>
-        </motion.div>
-      </div>
-    </section>
-  )
+      <article className="exhibit" key={project.id} style={{ '--slide-start': direction * 22 + 'px' }}>
+        <figure className={`project-illustration exhibit-${project.id}`}>
+          <div className="illustration-field" aria-hidden="true"><Icon /></div>
+          <figcaption>Concept illustration</figcaption>
+        </figure>
+        <div className="exhibit-copy">
+          <h3>{project.title}</h3>
+          <p>{project.description}</p>
+          <ul>{project.tasks.map((item) => <li key={item}>{item}</li>)}</ul>
+          <div className="tags">{project.techStack.map((tech) => <span key={tech}>{tech}</span>)}</div>
+          <a className="text-link" href={project.github}>GitHub repository</a>
+        </div>
+      </article>
+      <a className="text-link" href="#contact">Get in touch about a project</a>
+    </div>
+  </div>
 }
-
-export default Projects
