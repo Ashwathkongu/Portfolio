@@ -9,9 +9,9 @@ const experiences = [
     location: 'Remote',
     duration: 'Apr 2026 - Jul 2026',
     responsibilities: [
-      'Developed a responsive interior design website with separate public and admin interfaces',
-      'Built Node.js and Express services backed by MongoDB to manage content, enquiries, projects, and administrative data',
-      'Added SMTP email for customer enquiries and a Groq API chatbot to assist visitors',
+      'I built a responsive interior design website with a public interface for visitors and a separate workspace for administrators',
+      'Behind those interfaces, I used Node.js, Express, and MongoDB to manage project details, site content, and customer enquiries',
+      'I connected the enquiry form to email through SMTP and integrated a chatbot using the Groq API so visitors could ask questions directly on the site',
     ],
     highlights: ['React', 'Node.js', 'Express.js', 'MongoDB', 'SMTP', 'Groq API'],
   },
@@ -21,10 +21,9 @@ const experiences = [
     location: 'Remote',
     duration: 'Jan 2026 - Mar 2026',
     responsibilities: [
-      'Developed a responsive frontend application using React.js with Vite',
-      'Leveraged fast build tools and HMR for efficient development',
-      'Implemented modular components and maintained code quality using ESLint',
-      'Optimized performance and developer workflow with modern tooling',
+      'I built a responsive React frontend and organized the interface into reusable components so I could update individual parts of a page independently',
+      'I used Vite’s hot module replacement to see layout and component changes in the browser as I worked',
+      'I also used ESLint to catch code issues during development and worked on the build tooling to keep the feedback cycle short',
     ],
     highlights: ['React.js', 'Vite', 'HMR', 'ESLint'],
   },
@@ -34,11 +33,9 @@ const experiences = [
     location: 'India',
     duration: 'Sept 2025 - Nov 2025',
     responsibilities: [
-      'Developed a frontend application for offline gamified learning for rural students',
-      'Added chapter-wise quizzes, unit assessments, and multilingual support',
-      'Designed for scalability and usability',
-      'Built for low-spec devices and poor internet connectivity',
-      'Included teacher dashboard and student progress/test assignment features',
+      'I built the frontend for a gamified learning platform that rural students could use offline on low-spec devices',
+      'Students could practise one chapter at a time with quizzes, then take a unit assessment covering several chapters. I added multilingual support to make those activities accessible in more than one language',
+      'For teachers, I built a dashboard to track student progress and assign tests. Across both views, I focused on keeping the interface usable when internet access was unreliable',
     ],
     highlights: ['Gamified Learning', 'Multilingual Support', 'Low-spec Optimization', 'Dashboard Design'],
   },
@@ -51,8 +48,8 @@ export default function Experience() {
   const [direction, setDirection] = useState(1)
   const [turning, setTurning] = useState(null)
   const role = experiences[page]
-  const spread = Math.floor(page / 2)
-  const spreadCount = Math.ceil(experiences.length / 2)
+  const spread = page
+  const spreadCount = experiences.length
 
   function turn(step) {
     const next = page + step
@@ -67,7 +64,7 @@ export default function Experience() {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTurning({ from: spread, step })
     }
-    setPage(target * 2)
+    setPage(target)
   }
 
   const forward = turning?.step === 1
@@ -81,7 +78,7 @@ export default function Experience() {
       <button className="button" type="button" aria-label="Next spread" aria-disabled={!!turning || spread === spreadCount - 1}
         onClick={() => turnSpread(1)}><FiArrowRight aria-hidden="true" /></button>
     </div>
-    <div className="book" data-single-page={spread * 2 + 1 === experiences.length} role="region" aria-label="Experience diary" onKeyDown={(event) => {
+    <div className="book" role="region" aria-label="Experience diary" onKeyDown={(event) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault()
@@ -93,19 +90,21 @@ export default function Experience() {
         <p role="status" aria-label={`Page ${page + 1} of ${experiences.length}, ${role.title}`}>Page {page + 1} of {experiences.length}</p>
         <button className="button" type="button" aria-disabled={page === experiences.length - 1} onClick={() => turn(1)} aria-label="Next page"><FiArrowRight aria-hidden="true" /></button>
       </div>
-      {experiences.map((entry, index) => <article className="book-page" key={entry.title}
-        data-spread={Math.floor(index / 2) === spread} data-right={index % 2 === 1}
-        style={{ '--page-turn': `${direction * -82}deg` }} data-active={index === page}
-        data-turned={index === page && (page !== 0 || direction < 0)}>
-        <PageContent entry={entry} />
-      </article>)}
+      <article key={role.title} className="book-page" data-right={false}
+        style={{ '--page-turn': `${direction * -82}deg` }} data-turned={page !== 0 || direction < 0}>
+        <RoleDetails entry={role} />
+        <div className="diary-contributions"><Contributions entry={role} /></div>
+      </article>
+      <article className="book-page spread-contributions" data-right={true}>
+        <Contributions entry={role} />
+      </article>
       {turning && <div className="book-turn" data-forward={forward} aria-hidden="true">
         <div className="book-page book-turn-still" data-right={!forward}>
-          <PageContent entry={experiences[turning.from * 2 + (forward ? 0 : 1)]} />
+          {forward ? <RoleDetails entry={experiences[turning.from]} /> : <Contributions entry={experiences[turning.from]} />}
         </div>
         <TurningSheet forward={forward} onDone={setTurning}
-          front={experiences[turning.from * 2 + (forward ? 1 : 0)]}
-          back={experiences[spread * 2 + (forward ? 0 : 1)]} />
+          front={forward ? <Contributions entry={experiences[turning.from]} /> : <RoleDetails entry={experiences[turning.from]} />}
+          back={forward ? <RoleDetails entry={role} /> : <Contributions entry={role} />} />
       </div>}
     </div>
   </div>
@@ -151,23 +150,28 @@ function TurningSheet({ forward, front, back, onDone }) {
       const column = forward ? index : segments.length - 1 - index
       return <div className="book-turn-strip" key={index}>
         <div className="book-turn-face" style={{ '--column': column }}>
-          <div className="book-page" data-right={forward}><PageContent entry={front} /></div>
+          <div className="book-page" data-right={forward}>{front}</div>
         </div>
         <div className="book-turn-face book-turn-back" style={{ '--column': segments.length - 1 - column }}>
-          <div className="book-page" data-right={!forward}><PageContent entry={back} /></div>
+          <div className="book-page" data-right={!forward}>{back}</div>
         </div>
       </div>
     })}
   </div>
 }
 
-function PageContent({ entry }) {
-  if (!entry) return null
+function RoleDetails({ entry }) {
   return <>
     <p className="plate-label">{entry.duration}</p>
     <h3>{entry.title}</h3>
     <p className="organization">{entry.company} · {entry.location}</p>
-    <h4>Contributions</h4>
+  </>
+}
+
+function Contributions({ entry }) {
+  return <>
+    <h4 className="contribution-heading">Contribution</h4>
+    <div className="floral-rule" aria-hidden="true"><span>✿</span></div>
     <ul>{entry.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul>
     <div className="tags">{entry.highlights.map((skill) => <span key={skill}>{skill}</span>)}</div>
   </>
