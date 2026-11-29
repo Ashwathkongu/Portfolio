@@ -70,7 +70,7 @@ export default function Experience() {
   const forward = turning?.step === 1
 
   return <div className="room-inner inset">
-    <SectionHeading label="Work & collaboration">Experience</SectionHeading>
+    <SectionHeading label="Work & collaboration">The Guild Hall</SectionHeading>
     <div className="spread-controls" role="group" aria-label="Book spreads">
       <button className="button" type="button" aria-label="Previous spread" aria-disabled={!!turning || spread === 0}
         onClick={() => turnSpread(-1)}><FiArrowLeft aria-hidden="true" /></button>

@@ -51,7 +51,7 @@ export default function Achievements() {
   const entries = filter === 'Awards' ? awards : filter === 'Certifications' ? certifications : [...awards, ...certifications]
 
   return <div className="room-inner inset">
-    <SectionHeading label="Awards & certifications">Achievements</SectionHeading>
+    <SectionHeading label="Awards & certifications">The Hall of Fame</SectionHeading>
     <div className="filters" role="group" aria-label="Filter achievements">
       {filters.map((name) => <button key={name} type="button" className="button" aria-pressed={name === filter}
         onClick={(event) => { setFilter(name); event.currentTarget.focus() }}>{name}</button>)}

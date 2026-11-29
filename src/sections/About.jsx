@@ -4,7 +4,7 @@ import Contact from './Contact'
 
 export default function About() {
   return <div className="room-inner inset about">
-    <SectionHeading label="Profile">Behind the Work</SectionHeading>
+    <SectionHeading label="Profile">The Palace</SectionHeading>
     <div className="profile">
       <div className="profile-copy">
         <p>I’m studying Artificial Intelligence and Data Science at Kongu Engineering College. I’m interested in how computer vision and web development can solve practical problems, especially when the people using the software have limited bandwidth or older devices.</p>

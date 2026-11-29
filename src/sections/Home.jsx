@@ -1,5 +1,5 @@
 import SectionHeading from '../components/SectionHeading'
-import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
+import { FiArrowDown, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
 
 export default function Home() {
   return <div className="hero room-inner">
@@ -12,8 +12,8 @@ export default function Home() {
       </SectionHeading>
       <p>I build AI and web applications, from computer vision tools to learning software that works offline.</p>
       <div className="actions">
-        <a className="button primary" href="#projects">My Works</a>
-        <a className="button" href="#about">About</a>
+        <a className="button primary" href="#projects">The Exhibition Hall</a>
+        <a className="button" href="#about">The Palace</a>
         <a className="text-link" href="/AshwathNagarajan.pdf" download="AshwathNagarajan_Resume.pdf">Download résumé</a>
       </div>
       <div className="hero-socials">
@@ -21,6 +21,7 @@ export default function Home() {
         <a href="https://linkedin.com/in/ashwathnagarajan" aria-label="LinkedIn"><FiLinkedin /></a>
         <a href="#contact" aria-label="Contact"><FiMail /></a>
       </div>
+      <a className="kingdom-scroll" href="#map"><FiArrowDown aria-hidden="true" /> Scroll to view my kingdom</a>
     </div>
   </div>
 }

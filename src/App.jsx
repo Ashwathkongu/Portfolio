@@ -1,172 +1,115 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { FiArrowLeft, FiArrowRight, FiAward, FiBriefcase, FiCode, FiGrid, FiHome, FiUser } from 'react-icons/fi'
-import Corridor from './components/Corridor'
+import { FiHome, FiMap } from 'react-icons/fi'
 import Home from './sections/Home'
+import KingdomMap from './sections/KingdomMap'
 import About from './sections/About'
 import Skills from './sections/Skills'
 import Experience from './sections/Experience'
 import Projects from './sections/Projects'
 import Achievements from './sections/Achievements'
 
-const rooms = [
-  ['home', 'Home', Home, FiHome], ['about', 'About', About, FiUser], ['skills', 'I work in', Skills, FiCode],
-  ['experience', 'Experience', Experience, FiBriefcase], ['projects', 'My Works', Projects, FiGrid],
-  ['achievements', 'Achievements', Achievements, FiAward],
-]
+const rooms = { home: Home, map: KingdomMap, about: About, skills: Skills, experience: Experience, projects: Projects, achievements: Achievements }
 const aliases = { education: 'about', contact: 'about', 'my-works': 'projects', 'i-work-in': 'skills' }
 const readHash = () => window.location.hash.slice(1) || 'home'
-const roomFor = (hash) => Math.max(0, rooms.findIndex(([id]) => id === (aliases[hash] || hash)))
+function roomFor(hash) {
+  const id = Object.hasOwn(aliases, hash) ? aliases[hash] : hash
+  return Object.hasOwn(rooms, id) ? id : 'home'
+}
 
 export default function App() {
-  const [route, setRoute] = useState(() => ({ hash: readHash(), direction: 1, focus: false }))
-  const [moving, setMoving] = useState(false)
-  const reduced = useReducedMotion()
-  const index = roomFor(route.hash)
-  const [id, , Room] = rooms[index]
-  const current = useRef(index)
-  const locked = useRef(false)
-  const lastNavigation = useRef(-Infinity)
-  const stage = useRef(null)
+  const [route, setRoute] = useState(() => ({ hash: readHash(), serial: 0 }))
+  const id = roomFor(route.hash)
+  const Room = rooms[id]
+  const panel = useRef(null)
+  const mapPosition = useRef({ top: 0, landmark: null })
+  const touch = useRef(null)
+  const wheel = useRef({ time: 0, total: 0 })
 
-  function navigate(hash, push = true, focus = true) {
-    const next = roomFor(hash)
-    const direction = next >= current.current ? 1 : -1
-    if (next !== current.current && !reduced) {
-      locked.current = true
-      setMoving(true)
-    }
-    current.current = next
-    lastNavigation.current = performance.now()
+  const destination = useRef(route.hash)
+  const swapTimer = useRef(null)
+  const [cloudPass, setCloudPass] = useState(0)
+
+  function navigate(hash, push = true) {
+    if (destination.current === hash) return
+    destination.current = hash
+    clearTimeout(swapTimer.current)
     if (push && readHash() !== hash) window.history.pushState(null, '', '#' + hash)
-    setRoute({ hash, direction, focus })
+    const arrive = () => setRoute(current => ({ hash, serial: current.serial + 1 }))
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCloudPass(0)
+      arrive()
+    } else {
+      setCloudPass(current => current + 1)
+      swapTimer.current = setTimeout(arrive, 680)
+    }
   }
 
   useEffect(() => {
     const sync = () => navigate(readHash(), false)
     window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
-  }, [reduced])
-
-  function follow(event) {
-    const anchor = event.target.closest('a[href^="#"]')
-    if (!anchor || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    navigate(anchor.hash.slice(1))
-  }
-
-  useEffect(() => {
-    const element = stage.current
-    let lastWheel = -Infinity
-    let permitted = false
-    let total = 0
-    let touch
-    const scroller = () => element.querySelector('.room-scroll')
-    const atEdge = (direction) => {
-      const room = scroller()
-      if (!room) return false
-      return direction < 0 ? room.scrollTop <= 1 : room.scrollHeight - room.clientHeight - room.scrollTop <= 2
-    }
-    const advance = (direction) => {
-      const next = current.current + direction
-      if (!locked.current && rooms[next]) navigate(rooms[next][0])
-    }
-    function wheel(event) {
-      if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
-      const direction = Math.sign(event.deltaY)
-      const time = performance.now()
-      if (time - lastWheel > 180) {
-        total = 0
-        permitted = !locked.current && time - lastNavigation.current > 200 && atEdge(direction)
-      }
-      lastWheel = time
-      if (!permitted || !atEdge(direction)) return
-      total += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element.clientHeight : 1)
-      if (Math.abs(total) >= 48) {
-        permitted = false
-        advance(Math.sign(total))
-      }
-    }
-    function touchStart(event) {
-      const point = event.touches[0]
-      touch = event.touches.length === 1 && !locked.current
-        ? { x: point.clientX, y: point.clientY, top: atEdge(-1), bottom: atEdge(1) }
-        : null
-    }
-    function touchEnd(event) {
-      if (!touch || event.touches.length) return
-      const x = event.changedTouches[0].clientX - touch.x
-      const y = touch.y - event.changedTouches[0].clientY
-      const canAdvance = y > 0 ? touch.bottom : touch.top
-      touch = null
-      if (canAdvance && Math.abs(y) > Math.max(62, Math.abs(x) * 1.4) && atEdge(Math.sign(y))) advance(Math.sign(y))
-    }
-    const resetTouch = () => { touch = null }
-    const handlers = { wheel, touchstart: touchStart, touchend: touchEnd, touchcancel: resetTouch }
-    for (const [name, handler] of Object.entries(handlers)) element.addEventListener(name, handler, { passive: true })
     return () => {
-      for (const [name, handler] of Object.entries(handlers)) element.removeEventListener(name, handler)
+      window.removeEventListener('hashchange', sync)
+      clearTimeout(swapTimer.current)
     }
-  }, [reduced])
+  }, [])
 
-  return (
-    <div className="gallery" onClick={follow}>
-      {id === 'home' && <header className="gallery-header">
-        <a href="#home" className="gallery-brand">
-          <span className="monogram" aria-hidden="true">AN</span>
-          <span>Ashwath Nagarajan</span>
-        </a>
-      </header>}
-      <main className="stage" ref={stage}>
-        {!reduced && <Corridor moving={moving} direction={route.direction} />}
-        <AnimatePresence initial={false} custom={route.direction} mode="wait">
-          <RoomPanel key={id} id={id} route={route} reduced={reduced} onSettled={() => {
-            locked.current = false
-            setMoving(false)
-          }}>
-            <Room />
-          </RoomPanel>
-        </AnimatePresence>
-      </main>
-      <nav className="room-dock" aria-label="Portfolio">
-        <a className="dock-step" href={index > 0 ? '#' + rooms[index - 1][0] : undefined} aria-disabled={index === 0} aria-label="Previous room" title="Previous room"><FiArrowLeft aria-hidden="true" /></a>
-        {rooms.map(([key, name, , Icon]) => (
-          <a key={key} href={'#' + key} aria-label={name} title={name} aria-current={key === id ? 'page' : undefined}>
-            <Icon aria-hidden="true" />
-          </a>
-        ))}
-        <a className="dock-step" href={rooms[index + 1] ? '#' + rooms[index + 1][0] : undefined} aria-disabled={index === rooms.length - 1} aria-label="Next room" title="Next room"><FiArrowRight aria-hidden="true" /></a>
-      </nav>
-    </div>
-  )
-}
-
-const roomMotion = {
-  enter: (direction) => ({ x: `${direction * 68}%`, scale: .65, opacity: 0 }),
-  rest: { x: 0, scale: 1, opacity: 1, transition: { duration: .38, ease: [.2, .8, .25, 1] } },
-  exit: (direction) => ({
-    x: ['0%', '0%', `${direction * -47}%`], scale: [1, .76, .64], opacity: [1, 1, 0],
-    transition: { duration: .3, times: [0, .42, 1], ease: 'easeInOut' },
-  }),
-}
-
-function RoomPanel({ id, route, reduced, onSettled, children }) {
-  const scroller = useRef(null)
   useLayoutEffect(() => {
-    const panel = scroller.current
-    const anchor = route.hash === 'education' || route.hash === 'contact' ? panel.querySelector('#' + route.hash) : panel
-    if (!anchor) return
-    panel.scrollTop = anchor === panel ? 0 : anchor.offsetTop - 16
-    if (route.focus) (anchor.querySelector('h1, h2, h3') || panel).focus({ preventScroll: true })
+    const section = panel.current
+    const alias = ['contact', 'education'].includes(route.hash) && section.querySelector('#' + route.hash)
+    const landmark = id === 'map' && mapPosition.current.landmark
+    section.scrollTop = id === 'map' ? mapPosition.current.top : 0
+    if (alias) alias.scrollIntoView({ block: 'start' })
+    if (route.serial) {
+      const target = (landmark && section.querySelector('a[href="#' + landmark + '"]')) ||
+        (alias || section).querySelector('h1,h2,h3') || section
+      target.focus({ preventScroll: true })
+    }
+    touch.current = null
+    wheel.current.total = 0
   }, [id, route])
 
-  return (
-    <motion.section ref={scroller} className={`room-scroll room-${id}`} id={id}
-      aria-labelledby="room-title" tabIndex={-1} custom={route.direction}
-      variants={reduced ? undefined : roomMotion} initial={reduced ? false : 'enter'}
-      animate="rest" exit={reduced ? undefined : 'exit'}
-      onAnimationComplete={(phase) => { if (phase === 'rest') onSettled() }}>
-      {children}
-    </motion.section>
-  )
+  function follow(event) {
+    const link = event.target.closest('a[href^="#"]')
+    if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (id === 'map') mapPosition.current.landmark = link.closest('.landmark') ? link.hash.slice(1) : null
+    navigate(link.hash.slice(1))
+  }
+
+  const atBottom = () => panel.current.scrollHeight - panel.current.clientHeight - panel.current.scrollTop <= 2
+  function onWheel(event) {
+    if (id !== 'home' || event.ctrlKey || event.deltaY <= Math.abs(event.deltaX) || !atBottom()) return
+    const now = performance.now()
+    if (now - wheel.current.time > 180) wheel.current.total = 0
+    wheel.current.time = now
+    wheel.current.total += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? panel.current.clientHeight : 1)
+    if (wheel.current.total >= 48) navigate('map')
+  }
+
+  return <div className="gallery" onClick={follow}>
+    {id === 'home' && <header className="gallery-header"><a href="#home" className="gallery-brand"><span className="monogram" aria-hidden="true">AN</span>Ashwath Nagarajan</a></header>}
+    <main className="stage">
+      <section key={id} ref={panel} className={'room-scroll room-' + id} id={id} aria-labelledby="room-title" tabIndex={-1}
+        onScroll={event => { if (id === 'map') mapPosition.current.top = event.currentTarget.scrollTop }}
+        onWheel={onWheel}
+        onTouchStart={event => { touch.current = id === 'home' && atBottom() && event.touches.length === 1 ? event.touches[0] : null }}
+        onTouchCancel={() => { touch.current = null }}
+        onTouchEnd={event => {
+          const start = touch.current
+          touch.current = null
+          if (!start || event.touches.length) return
+          const end = event.changedTouches[0]
+          if (start.clientY - end.clientY > Math.max(55, Math.abs(start.clientX - end.clientX))) navigate('map')
+        }}>
+        <Room />
+      </section>
+
+    </main>
+    {!!cloudPass && <div key={cloudPass} aria-hidden="true" className="atlas-clouds" onAnimationEnd={event => {
+      if (event.animationName === 'cloud-veil') setCloudPass(0)
+    }} />}
+    {id !== 'home' && <nav className="atlas-return" aria-label="Portfolio">
+      {id === 'map' ? <a href="#home"><FiHome /> Home</a> : <a href="#map"><FiMap /> Kingdom map</a>}
+    </nav>}
+  </div>
 }

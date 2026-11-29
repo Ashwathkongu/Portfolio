@@ -1,8 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@font-face { font-family: 'Grenze Gotisch'; src: url('/fonts/grenze-gotisch.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Almendra'; src: url('/fonts/almendra.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Almendra'; src: url('/fonts/almendra-bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Almendra'; src: url('/fonts/almendra-italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
 
 :root {
   --ink: #101921;
@@ -11,8 +14,8 @@
   --paper: #f4ebdc;
   --brass: #966444;
   --rule: #ae957a;
-  --serif: 'Instrument Serif', Georgia, serif;
-  font-family: Inter, system-ui, sans-serif;
+  --serif: 'Grenze Gotisch', Georgia, serif;
+  font-family: 'Almendra', Georgia, serif;
   background: var(--ink);
   color: var(--ink);
   line-height: 1.6;
@@ -58,42 +61,7 @@ h1:focus, h2:focus, h3:focus, .room-scroll:focus { outline: none; }
   color: var(--copper);
   font: italic 1.45rem var(--serif);
 }
-.room-dock {
-  position: fixed;
-  max-width: calc(100vw - 1rem);
-  z-index: 3;
-  left: 50%;
-  bottom: var(--dock-inset);
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: .25rem;
-  padding: .35rem;
-  border: 1px solid #dba38372;
-  border-radius: 2rem;
-  background: #101921f5;
-  color: var(--stone);
-  box-shadow: 0 .55rem 1.45rem #10192145;
-}
-.room-dock a {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  font-size: 1.15rem;
-}
-.room-dock a:hover { background: #dba38328; }
-.room-dock a[aria-current] { background: var(--copper); color: var(--ink); }
-.room-dock a:focus-visible { outline-color: var(--copper); outline-offset: 1px; }
-.room-dock .dock-step { color: var(--copper); }
-.room-dock .dock-step[aria-disabled=true] { opacity: .35; pointer-events: none; }
 .stage { grid-row: 2; overflow: hidden; isolation: isolate; position: relative; background: #231d19; }
-.corridor, .corridor canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.corridor {
-  background: conic-gradient(from 44deg at 50% 50%, #604738, #1a1716, #44332a, #1b1918, #604738);
-}
-.corridor canvas[data-ready=false] { visibility: hidden; }
 .room-scroll {
   scroll-padding-bottom: var(--dock-clearance);
   position: absolute;
@@ -115,7 +83,7 @@ h1:focus, h2:focus, h3:focus, .room-scroll:focus { outline: none; }
 }
 .eyebrow { display: flex; align-items: center; gap: .9rem; margin-bottom: .6rem; }
 .eyebrow::after { content: ''; width: 3rem; height: 1px; background: currentColor; opacity: .75; }
-.section-heading h1, .section-heading h2 { font: italic clamp(3.5rem, 7.5vw, 7.3rem)/.94 var(--serif); letter-spacing: -.025em; }
+.section-heading h1, .section-heading h2 { font: 500 clamp(3.1rem, 7.5vw, 7.3rem)/.94 var(--serif); letter-spacing: -.025em; }
 h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 .actions, .filters, .tags { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
 .button {
@@ -496,7 +464,7 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   box-shadow: 0 .65rem 1.4rem #0005;
 }
 .project-illustration img { display: block; width: 100%; height: auto; border: 1px solid #85694d; }
-.project-illustration figcaption { color: #483728; font: italic .85rem Georgia, serif; margin-top: .4rem; }
+.project-illustration figcaption { color: #483728; font: italic .95rem Almendra, Georgia, serif; margin-top: .4rem; }
 .exhibit-copy {
   grid-column: 2 / 4;
   grid-row: 1;
@@ -562,8 +530,6 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 @media (max-width: 440px) {
   .gallery-brand { gap: .42rem; font-size: 1.15rem; }
   .monogram { width: 2.1rem; height: 2.1rem; font-size: 1.18rem; }
-  .room-dock { gap: .06rem; }
-  .room-dock .dock-step { display: none; }
   .hero-portrait img { object-position: 50% 38%; }
   .icon-wall { --coin-size: clamp(7.25rem, 36vw, 9rem); grid-template-columns: repeat(2, minmax(0, var(--coin-size))); }
   .plaques { grid-template-columns: 1fr; }
@@ -573,4 +539,80 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
   .hero-portrait::before, .profile-frame::after { display: none; }
+}
+
+/* Interactive atlas */
+.atlas, .atlas-terrain { width: 100%; height: 100%; }
+.atlas-terrain {
+  position: relative;
+  background: #d9c7a0 url('/atlas/kingdom.webp') center / 100% 100% no-repeat;
+  isolation: isolate;
+}
+.landmark {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  color: #fff2cb;
+  text-align: center;
+}
+.landmark-about { --x: 21%; --y: 33%; --delay: -.8s; }
+.landmark-skills { --x: 79%; --y: 32%; --delay: -1.7s; }
+.landmark-projects { --x: 50%; --y: 59%; --delay: -.25s; }
+.landmark-experience { --x: 22%; --y: 85%; --delay: -1.2s; }
+.landmark-achievements { --x: 79%; --y: 85%; --delay: -2s; }
+.landmark-medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(2.8rem, 5.7vmin, 4rem);
+  aspect-ratio: 1;
+  border: 2px solid #f2c57e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #70543a, #272827 72%);
+  box-shadow: inset 0 0 0 2px #8d693e, 0 2px 3px #3c2c21, 0 0 14px #ffd77bae;
+  font-size: clamp(1.55rem, 3vmin, 2rem);
+  animation: landmark-bob 3s ease-in-out var(--delay) infinite;
+}
+.landmark-medal::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  border: 1px solid #ffe6af;
+  animation: waypoint-light 3s ease-out var(--delay) infinite;
+}
+.landmark-label {
+  padding: .26rem .7rem .32rem;
+  border: 1px solid #c59c61;
+  border-radius: .22rem;
+  background: #202629f5;
+  box-shadow: 0 2px 6px #33251966;
+  font: 400 clamp(.98rem, 2vmin, 1.4rem)/1.1 var(--serif);
+}
+.landmark:is(:hover,:focus-visible) .landmark-medal { animation-play-state: paused; color: white; box-shadow: 0 0 1.3rem #ffe0a1; }
+@keyframes landmark-bob { 0%, 70%, 100% { transform: translateY(0); } 35% { transform: translateY(-5px); } }
+@keyframes waypoint-light { from { transform: scale(.96); opacity: .8; } 70%, to { transform: scale(1.28); opacity: 0; } }
+.atlas-return { position: fixed; z-index: 3; bottom: var(--dock-inset); left: 50%; transform: translateX(-50%); }
+.atlas-return a { display: flex; gap: .55rem; align-items: center; min-height: 44px; padding: .6rem 1.2rem; border-radius: 2rem; border: 1px solid #c18d69; background: #101921; color: #f4ebdc; box-shadow: 0 3px 12px #0004; }
+.kingdom-scroll { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .65rem; color: var(--copper); }
+.kingdom-scroll svg { animation: scroll-nudge 2s ease-in-out infinite; }
+@keyframes scroll-nudge { 50% { transform: translateY(4px); } }
+.atlas-clouds { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; background: #dce1e0; animation: cloud-veil 2.05s ease-in-out both; }
+.atlas-clouds::before, .atlas-clouds::after { content: ''; position: absolute; inset: -35% -55%; background: url('/atlas/cloud-bank.webp') center / 85% 100% no-repeat; animation: cloud-drift 2.05s ease-in-out both; }
+.atlas-clouds::after { scale: -1 -1; background-size: 100% 85%; animation-delay: .08s; }
+@keyframes cloud-veil { 0%,100% { opacity: 0; } 31%,55% { opacity: 1; } }
+@keyframes cloud-drift { from { transform: translateX(-30%); } 42% { transform: translateX(-4%); } 58% { transform: translateX(2%); } to { transform: translateX(36%); } }
+@media (max-aspect-ratio: 4/5) {
+  .atlas-terrain { background-image: url('/atlas/kingdom-portrait.webp'); }
+  .landmark-about, .landmark-skills { --y: 26%; }
+  .landmark-projects { --y: 54%; }
+  .landmark-experience, .landmark-achievements { --y: 81%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-clouds { display: none; }
+  .landmark-label { transition: none; }
 }

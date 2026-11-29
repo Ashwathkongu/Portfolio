@@ -94,7 +94,7 @@ export default function Projects() {
   }
 
   return <div className="room-inner inset">
-    <SectionHeading label="Project exhibition">My Works</SectionHeading>
+    <SectionHeading label="Project exhibition">The Exhibition Hall</SectionHeading>
     <div className="exhibition" role="region" aria-label="Project exhibition" onKeyDown={keydown}
       onTouchStart={(event) => {
         const point = event.touches[0]

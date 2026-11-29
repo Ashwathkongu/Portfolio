@@ -20,7 +20,7 @@ const tools = [
 export default function Skills() {
   const [flipped, setFlipped] = useState(null)
   return <div className="room-inner inset">
-    <SectionHeading label="Languages & tools">I work in</SectionHeading>
+    <SectionHeading label="Languages & tools">The Royal Mint</SectionHeading>
     <ul className="icon-wall">
       {tools.map(([name, Icon]) => <li key={name}>
         <button className="skill-coin" type="button" aria-label={name} aria-pressed={flipped === name}
