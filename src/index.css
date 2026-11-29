@@ -9,6 +9,7 @@
 
 :root {
   --map-gold: #f2c57e;
+  --map-label: #fff2cb;
   --ink: #101921;
   --stone: #dfd7c8;
   --copper: #dba383;
@@ -121,8 +122,8 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 .hero .eyebrow { color: var(--map-gold); margin-bottom: 1.5rem; }
 .hero .eyebrow::after { background: var(--copper); }
 .hero-copy > p { max-width: 34ch; color: #e1d8c9; font-size: clamp(1rem, 1.65vw, 1.22rem); margin-bottom: 1.7rem; }
-.hero .primary { color: var(--ink); background: var(--copper); border-color: var(--copper); }
-.hero .primary:hover { background: #f2c3a8; }
+.hero .primary { color: var(--map-label); background: #202629; border-color: var(--copper); }
+.hero .primary:hover { background: #354044; }
 .hero .text-link { padding-inline: .4rem; }
 .hero-socials { display: flex; gap: .25rem; margin-top: .55rem; }
 .hero-socials a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--copper); }
@@ -572,7 +573,7 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   display: grid;
   justify-items: center;
   gap: .35rem;
-  color: #fff2cb;
+  color: var(--map-label);
   text-align: center;
 }
 .landmark::before {
