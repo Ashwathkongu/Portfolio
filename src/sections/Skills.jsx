@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { FaJava } from 'react-icons/fa'
 import {
   SiPython, SiC, SiReact, SiJavascript, SiHtml5, SiCss, SiFastapi, SiNodedotjs,
@@ -17,12 +18,18 @@ const tools = [
 ]
 
 export default function Skills() {
+  const [flipped, setFlipped] = useState(null)
   return <div className="room-inner inset">
     <SectionHeading label="Languages & tools">I work in</SectionHeading>
     <ul className="icon-wall">
       {tools.map(([name, Icon]) => <li key={name}>
-        <span aria-hidden="true">{typeof Icon === 'string' ? Icon : <Icon />}</span>
-        <strong>{name}</strong>
+        <button className="skill-coin" type="button" aria-label={name} aria-pressed={flipped === name}
+          onClick={() => setFlipped(flipped === name ? null : name)}>
+          <span className="coin-turn" aria-hidden="true">
+            <span className="coin-face">{typeof Icon === 'string' ? Icon : <Icon />}</span>
+            <span className="coin-face coin-reverse">{name}</span>
+          </span>
+        </button>
       </li>)}
     </ul>
   </div>
