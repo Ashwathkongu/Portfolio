@@ -195,11 +195,11 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 
 .icon-wall {
   display: grid;
-  --coin-size: clamp(7.25rem, 12vw, 9.5rem);
-  grid-template-columns: repeat(auto-fit, minmax(0, var(--coin-size)));
+  --coin-size: clamp(4.75rem, 7.4vw, 6.5rem);
+  grid-template-columns: repeat(6, minmax(0, var(--coin-size)));
   justify-content: center;
-  row-gap: clamp(2rem, 3.5vw, 3rem);
-  column-gap: clamp(1.5rem, 3vw, 2.75rem);
+  row-gap: clamp(1rem, 2vw, 1.8rem);
+  column-gap: clamp(.65rem, 2vw, 1.8rem);
   --mat-width: clamp(.55rem, 1.5vw, 1.2rem);
   padding: calc(var(--mat-width) + clamp(.8rem, 2vw, 2rem));
   border: .35rem ridge #ad8966;
@@ -254,26 +254,31 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid #dda784;
-  background: conic-gradient(from -40deg, #f1c19a, #a56143 23%, #e1a37b 41%, #975638 62%, #d39971 83%, #f1c19a);
-  box-shadow: inset 0 0 0 3px #835138, 0 2px 0 #bb805b, 0 5px 0 #71442f, 0 8px 10px #0006;
-  color: #593421;
-  font-size: clamp(2.7rem, 5vw, 4rem);
+  border: 1px solid #79613b;
+  background: repeating-conic-gradient(from -12deg, transparent 0 5deg, #725c3128 5deg 6deg),
+    conic-gradient(from -35deg, #efdca2, #a78c50 18%, #eddaa0 38%, #8b713d 60%, #ccaf6c 82%, #efdca2);
+  box-shadow: inset 0 0 0 1px #f0dea7, inset 0 0 0 3px #9e8657, 0 2px #78643d, 0 4px #61513a, 0 5px 7px #241b104f;
+  color: #444442;
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
   font-weight: 700;
-  text-shadow: 0 1px #efbd96;
+  text-shadow: 0 1px #faf6e7;
 }
 .coin-face::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 7%;
+  inset: 14%;
   border-radius: 50%;
-  border: 1px dashed #85543c;
-  background: linear-gradient(135deg, #e2ae87, #c38a64 55%, #d7a582);
-  box-shadow: inset 0 0 0 3px #cf9872, inset 0 0 0 4px #a47050;
+  border: 1px solid #847d67;
+  background: repeating-linear-gradient(115deg, transparent 0 2px, #655f5010 3px 4px),
+    linear-gradient(135deg, #9c9c93, #eeede2 40%, #b8b8ae 64%, #dad8ca);
+  box-shadow: 0 0 0 1px #ead49c, inset 0 1px 2px #fcfaec;
 }
-.icon-wall svg { filter: drop-shadow(0 1px 0 #f4c8a3); }
-.coin-reverse { transform: rotateY(180deg) translateZ(4px); padding: 12%; font-size: clamp(.88rem, 1.4vw, 1.1rem); line-height: 1.2; }
+.icon-wall svg { filter: drop-shadow(0 1px 0 #fff9e5); }
+.coin-reverse { transform: rotateY(180deg) translateZ(4px); padding: 8%; font-size: clamp(.74rem, 1.05vw, .96rem); line-height: 1.05; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .icon-wall { grid-template-columns: repeat(3, minmax(0, var(--coin-size))); }
+}
 
 .book {
   width: min(100%, 35rem);
@@ -533,7 +538,6 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   .gallery-brand { gap: .42rem; font-size: 1.15rem; }
   .monogram { width: 2.1rem; height: 2.1rem; font-size: 1.18rem; }
   .hero-portrait img { object-position: 50% 38%; }
-  .icon-wall { --coin-size: clamp(7.25rem, 36vw, 9rem); grid-template-columns: repeat(2, minmax(0, var(--coin-size))); }
   .plaques { grid-template-columns: 1fr; }
   .plaque:first-child:nth-last-child(7) { grid-column: auto; }
   .room-achievements .section-heading h2 { font-size: clamp(2.85rem, 11.1vw, 3.5rem); }
