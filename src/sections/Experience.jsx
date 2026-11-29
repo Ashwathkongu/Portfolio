@@ -93,11 +93,6 @@ export default function Experience() {
         turn(event.key === 'ArrowLeft' ? -1 : 1)
       }
     }}>
-      <div className="diary-controls">
-        <button className="button" type="button" aria-disabled={!!leaf || page === 0} onClick={() => turn(-1)} aria-label="Previous page"><FiArrowLeft aria-hidden="true" /></button>
-        <p role="status" aria-label={`Page ${page + 1} of ${experiences.length}, ${role.title}`}>Page {page + 1} of {experiences.length}</p>
-        <button className="button" type="button" aria-disabled={!!leaf || page === experiences.length - 1} onClick={() => turn(1)} aria-label="Next page"><FiArrowRight aria-hidden="true" /></button>
-      </div>
       {(leaf ? [leaf.from, page] : [page]).map(index => {
         const active = index === page
         const moving = leaf && (leaf.step > 0 ? !active : active)
@@ -122,6 +117,11 @@ export default function Experience() {
           front={forward ? <Contributions entry={experiences[turning.from]} /> : <RoleDetails entry={experiences[turning.from]} />}
           back={forward ? <RoleDetails entry={role} /> : <Contributions entry={role} />} />
       </div>}
+    </div>
+    <div className="diary-controls">
+      <button className="button" type="button" aria-disabled={!!leaf || page === 0} onClick={() => turn(-1)} aria-label="Previous page"><FiArrowLeft aria-hidden="true" /></button>
+      <p role="status" aria-label={`Page ${page + 1} of ${experiences.length}, ${role.title}`}>Page {page + 1} of {experiences.length}</p>
+      <button className="button" type="button" aria-disabled={!!leaf || page === experiences.length - 1} onClick={() => turn(1)} aria-label="Next page"><FiArrowRight aria-hidden="true" /></button>
     </div>
   </div>
 }

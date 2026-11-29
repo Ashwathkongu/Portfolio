@@ -353,9 +353,9 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 .floral-rule::after { transform: rotate(180deg); }
 .book-page .tags span { padding: .12rem .36rem; font-size: .72rem; }
 @media (max-width: 699px) {
-  .book { overflow: clip; perspective-origin: left center; }
-  .diary-controls { position: relative; z-index: 2; }
-  .diary-leaf { grid-area: 2 / 1; min-height: 0; }
+  .book { overflow: clip; perspective-origin: left center; border-width: .2rem; grid-template-rows: minmax(0, 1fr); }
+  .diary-controls { width: fit-content; max-width: 100%; margin: .8rem auto 0; border: 1px solid #ac8763; border-radius: .4rem; box-shadow: 0 .2rem .5rem #25190e45; }
+  .diary-leaf { grid-area: 1 / 1; min-height: 0; }
   .diary-leaf[data-flip] {
     position: relative;
     z-index: 1;
