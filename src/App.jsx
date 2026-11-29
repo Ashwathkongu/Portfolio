@@ -43,7 +43,7 @@ export default function App() {
     } else {
       const direction = from === 'home' && to === 'map' ? 'enter-map'
         : from === 'map' && to === 'home' ? 'leave-map' : 'cross'
-      setCloudPass(current => ({ key: (current?.key || 0) + 1, direction }))
+      setCloudPass(current => ({ key: (current?.key || 0) + 1, direction, to }))
       swapTimer.current = setTimeout(arrive, 670)
     }
   }
@@ -98,7 +98,7 @@ export default function App() {
     if (wheel.current.total >= 48) navigate(target)
   }
 
-  return <div className="gallery" data-journey={cloudPass?.direction} onClick={follow}>
+  return <div className="gallery" data-journey={cloudPass?.direction} data-home-exit={id === 'home' && cloudPass && cloudPass.to !== 'home' ? true : undefined} onClick={follow}>
     {id === 'home' && <header className="gallery-header">
       <a href="#home" className="gallery-brand" aria-label="Ashwath Nagarajan, Home">
         <span className="monogram" aria-hidden="true">𝕬𝕹</span>
