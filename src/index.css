@@ -649,3 +649,46 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   .atlas-clouds { display: none; }
   .landmark-label { transition: none; }
 }
+/* The kingdom interiors share a viewport-sized backdrop while exhibits scroll. */
+.room-experience { --room-scene: url('/rooms/guild.webp'); background-color: #47301f; }
+.room-skills { --room-scene: url('/rooms/mint.webp'); background-color: #30271f; }
+.room-projects { --room-scene: url('/rooms/exhibition.webp'); background-color: #203435; }
+.room-achievements { --room-scene: url('/rooms/fame.webp'); background-color: #d7c5a6; }
+.room-scroll:is(.room-experience, .room-skills, .room-projects, .room-achievements) {
+  background-image: var(--room-scene);
+  background-size: 100% 100%;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+.room-experience .section-heading, .room-experience .spread-controls,
+.room-skills .section-heading, .room-projects .section-heading {
+  color: #fff3df;
+  text-shadow: 0 2px 6px #130e0c;
+}
+.room-experience .eyebrow, .room-skills .eyebrow, .room-projects .eyebrow { color: #ffe0b9; }
+.room-experience .spread-controls .button, .exhibition-controls .button,
+.room-projects .exhibition > .text-link { background: #182122ed; color: #fff3df; }
+.room-projects .exhibition > .text-link { padding-inline: .7rem; }
+.room-skills .room-inner, .room-achievements .room-inner { padding-inline: clamp(1rem, 13vw, 14rem); }
+.room-achievements .filters .button:not([aria-pressed=true]) { background: #f4ebdc; }
+.icon-wall {
+  position: relative;
+  border: .55rem ridge #98734d;
+  outline: 1px solid #382619;
+  background: radial-gradient(circle at .7rem .7rem, #f1d398 0 2px, #61452d 3px, transparent 5px) left top,
+    radial-gradient(circle at calc(100% - .7rem) .7rem, #f1d398 0 2px, #61452d 3px, transparent 5px) right top,
+    radial-gradient(circle at .7rem calc(100% - .7rem), #f1d398 0 2px, #61452d 3px, transparent 5px) left bottom,
+    radial-gradient(circle at calc(100% - .7rem) calc(100% - .7rem), #f1d398 0 2px, #61452d 3px, transparent 5px) right bottom,
+    linear-gradient(120deg, #e7ddc9, #d0c0a6);
+  box-shadow: inset 0 0 0 2px #35281d, inset 0 0 0 var(--mat-width) #ad906a,
+    inset 0 0 0 calc(var(--mat-width) + 2px) #71583e, 0 .8rem 1.6rem #130d0aa8;
+}
+@media (max-aspect-ratio: 1/1) {
+  .room-scroll:is(.room-experience, .room-skills, .room-projects, .room-achievements) {
+    background-image: var(--room-scene), var(--room-scene);
+    background-size: 100% auto, cover;
+    background-position: center top, center;
+  }
+  .room-skills .room-inner, .room-achievements .room-inner { padding-inline: clamp(.85rem, 5vw, 2rem); }
+  .room-skills .section-heading, .room-achievements .section-heading { padding-inline: 10%; }
+}
