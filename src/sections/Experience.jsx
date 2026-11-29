@@ -1,5 +1,5 @@
 import SectionHeading from '../components/SectionHeading'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 
 const experiences = [
@@ -45,7 +45,7 @@ const segments = Array.from({ length: 16 }, (_, index) => index)
 
 export default function Experience() {
   const [page, setPage] = useState(0)
-  const [direction, setDirection] = useState(1)
+  const [leaf, setLeaf] = useState(null)
   const [turning, setTurning] = useState(null)
   const role = experiences[page]
   const spread = page
@@ -53,14 +53,22 @@ export default function Experience() {
 
   function turn(step) {
     const next = page + step
-    if (!experiences[next]) return
-    setDirection(step)
+    if (!experiences[next] || leaf || turning) return
+    if (window.matchMedia('(min-width: 700px)').matches) return turnSpread(step)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setLeaf({ from: page, step })
     setPage(next)
   }
 
+  useEffect(() => {
+    if (!leaf) return
+    // Also release the turn if a resize or motion preference cancels its animation.
+    const timeout = setTimeout(() => setLeaf(null), 760)
+    return () => clearTimeout(timeout)
+  }, [leaf])
+
   function turnSpread(step) {
     const target = spread + step
-    if (turning || target < 0 || target >= spreadCount) return
+    if (leaf || turning || target < 0 || target >= spreadCount) return
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTurning({ from: spread, step })
     }
@@ -86,15 +94,23 @@ export default function Experience() {
       }
     }}>
       <div className="diary-controls">
-        <button className="button" type="button" aria-disabled={page === 0} onClick={() => turn(-1)} aria-label="Previous page"><FiArrowLeft aria-hidden="true" /></button>
+        <button className="button" type="button" aria-disabled={!!leaf || page === 0} onClick={() => turn(-1)} aria-label="Previous page"><FiArrowLeft aria-hidden="true" /></button>
         <p role="status" aria-label={`Page ${page + 1} of ${experiences.length}, ${role.title}`}>Page {page + 1} of {experiences.length}</p>
-        <button className="button" type="button" aria-disabled={page === experiences.length - 1} onClick={() => turn(1)} aria-label="Next page"><FiArrowRight aria-hidden="true" /></button>
+        <button className="button" type="button" aria-disabled={!!leaf || page === experiences.length - 1} onClick={() => turn(1)} aria-label="Next page"><FiArrowRight aria-hidden="true" /></button>
       </div>
-      <article key={role.title} className="book-page" data-right={false}
-        style={{ '--page-turn': `${direction * -82}deg` }} data-turned={page !== 0 || direction < 0}>
-        <RoleDetails entry={role} />
-        <div className="diary-contributions"><Contributions entry={role} /></div>
-      </article>
+      {(leaf ? [leaf.from, page] : [page]).map(index => {
+        const active = index === page
+        const moving = leaf && (leaf.step > 0 ? !active : active)
+        return <article key={index} className="book-page diary-leaf" data-right={false}
+          aria-hidden={active ? undefined : true}
+          data-flip={moving ? (leaf.step > 0 ? 'away' : 'back') : undefined}
+          onAnimationEnd={event => {
+            if (moving && event.target === event.currentTarget) setLeaf(null)
+          }}>
+          <RoleDetails entry={experiences[index]} />
+          <div className="diary-contributions"><Contributions entry={experiences[index]} /></div>
+        </article>
+      })}
       <article className="book-page spread-contributions" data-right={true}>
         <Contributions entry={role} />
       </article>
