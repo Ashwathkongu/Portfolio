@@ -188,6 +188,26 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 .timeline h4 { font-size: 1.08rem; font-weight: 700; }
 .record-score { font-weight: 700; color: #744c32; }
 .email-actions { margin-top: 1rem; }
+.email-actions .button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 .65rem;
+  border: 0;
+  background: transparent;
+  isolation: isolate;
+}
+.email-actions .button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 50% 0 auto;
+  height: 1.8rem;
+  transform: translateY(-50%);
+  border: 1px solid #94765180;
+  border-radius: 999px;
+  background: #fff7e950;
+}
+.email-actions .button:hover::before { background: #fff7e990; }
 .email-actions > a { min-width: 0; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .2em; }
 .email-actions a { display: inline-flex; gap: .5rem; align-items: center; max-width: 100%; }
 .email-actions a span { min-width: 0; overflow-wrap: anywhere; }
