@@ -8,7 +8,8 @@ export default function Home() {
     </div>
     <div className="hero-copy">
       <SectionHeading as="h1" label="AI & full-stack development">
-        Ashwath <em>Nagarajan</em>
+        <span className="sr-only">Ashwath Nagarajan</span>
+        <span aria-hidden="true">𝕬𝖘𝖍𝖜𝖆𝖙𝖍 <em>𝕹𝖆𝖌𝖆𝖗𝖆𝖏𝖆𝖓</em></span>
       </SectionHeading>
       <p>I build AI and web applications, from computer vision tools to learning software that works offline.</p>
       <div className="actions">
