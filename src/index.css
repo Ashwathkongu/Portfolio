@@ -580,7 +580,7 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
     landmark-bob 3s ease-in-out var(--delay) infinite;
   animation-composition: replace, add;
 }
-[data-journey="enter-map"] .atlas, [data-journey="cross"] .atlas { --arrival: 1s; }
+[data-journey="enter-map"] .atlas, [data-journey="cross"] .atlas { --arrival: .67s; }
 .landmark:focus-visible .landmark-marker { animation: none; }
 @keyframes landmark-rise {
   from { opacity: 0; transform: perspective(18rem) translateY(.85rem) rotateX(-68deg) scale(.5); }
@@ -628,11 +628,11 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 .kingdom-scroll { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .65rem; color: var(--copper); }
 .kingdom-scroll svg { animation: scroll-nudge 2s ease-in-out infinite; }
 @keyframes scroll-nudge { 50% { transform: translateY(4px); } }
-.atlas-clouds { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; background: #dce1e0; animation: cloud-veil 3s ease-in-out both; }
-.atlas-clouds::before, .atlas-clouds::after { content: ''; position: absolute; inset: -35% -55%; background: url('/atlas/cloud-bank.webp') center / 85% 100% no-repeat; animation: cloud-drift 3s ease-in-out both; }
+.atlas-clouds { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; background: #dce1e0; animation: cloud-veil 2s ease-in-out both; }
+.atlas-clouds::before, .atlas-clouds::after { content: ''; position: absolute; inset: -35% -55%; background: url('/atlas/cloud-bank.webp') center / 85% 100% no-repeat; animation: cloud-drift 2s ease-in-out both; }
 .atlas-clouds::after { scale: -1 -1; background-size: 100% 85%; animation-delay: .08s; }
-[data-journey="enter-map"] .atlas { animation: atlas-approach 2s cubic-bezier(.18,.62,.28,1) both; }
-[data-journey="leave-map"] .atlas { animation: atlas-retreat 1s ease-in both; }
+[data-journey="enter-map"] .atlas { animation: atlas-approach 1.33s cubic-bezier(.18,.62,.28,1) both; }
+[data-journey="leave-map"] .atlas { animation: atlas-retreat .67s ease-in both; }
 [data-journey="leave-map"] .atlas-clouds::before,
 [data-journey="leave-map"] .atlas-clouds::after { animation-direction: reverse; }
 @keyframes atlas-approach { from { transform: scale(.83); } to { transform: scale(1); } }

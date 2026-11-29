@@ -44,7 +44,7 @@ export default function App() {
       const direction = from === 'home' && to === 'map' ? 'enter-map'
         : from === 'map' && to === 'home' ? 'leave-map' : 'cross'
       setCloudPass(current => ({ key: (current?.key || 0) + 1, direction }))
-      swapTimer.current = setTimeout(arrive, 1000)
+      swapTimer.current = setTimeout(arrive, 670)
     }
   }
 
