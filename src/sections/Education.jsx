@@ -6,8 +6,8 @@ const education = [
     specialization: 'Artificial Intelligence and Data Science',
     institution: 'Kongu Engineering College',
     location: 'Perundurai',
-      cgpa: '8.57',
-    semester: '3rd Semester',
+      cgpa: '8.64',
+    semester: '4th Semester',
     highlights: [
       'Specialization in AI and Data Science',
       'Advanced coursework in Machine Learning and Neural Networks',
