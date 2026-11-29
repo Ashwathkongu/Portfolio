@@ -43,8 +43,22 @@ export default function App() {
     } else {
       const direction = from === 'home' && to === 'map' ? 'enter-map'
         : from === 'map' && to === 'home' ? 'leave-map' : 'cross'
-      setCloudPass(current => ({ key: (current?.key || 0) + 1, direction, to }))
-      swapTimer.current = setTimeout(arrive, 670)
+      const marker = panel.current?.id === 'map' && panel.current.querySelector('.landmark-' + to)
+      let camera
+      if (marker) {
+        const terrain = marker.parentElement.getBoundingClientRect()
+        const pin = marker.getBoundingClientRect()
+        const zoom = 2.2
+        // Center the pin without exposing the edges of the artwork.
+        const offset = fraction => Math.max(1 - zoom, Math.min(0, .5 - fraction * zoom)) * 100 + '%'
+        camera = {
+          '--camera-x': offset((pin.left + pin.width / 2 - terrain.left) / terrain.width),
+          '--camera-y': offset((pin.top + pin.height / 2 - terrain.top) / terrain.height),
+          '--camera-scale': zoom,
+        }
+      }
+      setCloudPass(current => ({ key: (current?.key || 0) + 1, direction: camera ? 'landmark' : direction, to, camera }))
+      swapTimer.current = setTimeout(arrive, camera ? 1000 : 670)
     }
   }
 
@@ -98,7 +112,7 @@ export default function App() {
     if (wheel.current.total >= 48) navigate(target)
   }
 
-  return <div className="gallery" data-journey={cloudPass?.direction} data-home-exit={id === 'home' && cloudPass && cloudPass.to !== 'home' ? true : undefined} onClick={follow}>
+  return <div className="gallery" style={cloudPass?.camera} data-journey={cloudPass?.direction} data-home-exit={id === 'home' && cloudPass && cloudPass.to !== 'home' ? true : undefined} onClick={follow}>
     {id === 'home' && <header className="gallery-header">
       <a href="#home" className="gallery-brand" aria-label="Ashwath Nagarajan, Home">
         <span className="monogram" aria-hidden="true">𝕬𝕹</span>

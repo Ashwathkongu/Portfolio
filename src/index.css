@@ -692,6 +692,17 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 [data-journey="leave-map"] .atlas { animation: atlas-retreat .67s ease-in both; }
 [data-journey="leave-map"] .atlas-clouds::before,
 [data-journey="leave-map"] .atlas-clouds::after { animation-direction: reverse; }
+[data-journey="landmark"] .room-map { overflow: hidden; }
+[data-journey="landmark"] .atlas-terrain {
+  transform-origin: top left;
+  animation: landmark-approach .85s cubic-bezier(.36,.02,.2,1) both;
+}
+[data-journey="landmark"] .atlas-clouds,
+[data-journey="landmark"] .atlas-clouds::before,
+[data-journey="landmark"] .atlas-clouds::after { animation-duration: 1.55s; animation-delay: .45s; }
+@keyframes landmark-approach {
+  to { transform: translate(var(--camera-x), var(--camera-y)) scale(var(--camera-scale)); }
+}
 @keyframes atlas-approach { from { transform: scale(.83); } to { transform: scale(1); } }
 @keyframes atlas-retreat { from { transform: scale(1); } to { transform: scale(.83); } }
 @keyframes cloud-veil { 0%,100% { opacity: 0; } 32%,62% { opacity: 1; } }
