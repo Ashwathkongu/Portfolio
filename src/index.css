@@ -9,6 +9,7 @@
 
 :root {
   --map-gold: #f2c57e;
+  --home-accent-text: #744c32;
   --map-label: #fff2cb;
   --ink: #101921;
   --stone: #dfd7c8;
@@ -60,7 +61,7 @@ h1:focus, h2:focus, h3:focus, .room-scroll:focus { outline: none; }
   width: 2.6rem;
   height: 2.6rem;
   border: 1px solid #fff2cb88;
-  color: var(--map-label);
+  color: var(--home-accent-text);
   font-size: 1.2rem;
 }
 .stage { grid-row: 2; overflow: hidden; isolation: isolate; position: relative; background: #231d19; }
@@ -118,9 +119,9 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 .hero-copy { position: relative; width: min(60%, 44rem); }
 .hero .section-heading { margin-bottom: 1.3rem; }
 .hero h1 { font-family: 'Almendra', Georgia, serif; font-weight: 400; font-size: clamp(4.8rem, 9vw, 8.6rem); line-height: .88; font-style: normal; }
-.hero h1 span { display: block; color: var(--map-label); }
+.hero h1 span { display: block; color: var(--home-accent-text); }
 .hero h1 .given-name { color: #efe9de; -webkit-text-stroke: .009em var(--ink); }
-.hero .eyebrow { color: var(--map-label); margin-bottom: 1.5rem; }
+.hero .eyebrow { color: var(--home-accent-text); margin-bottom: 1.5rem; }
 .hero .eyebrow::after { background: var(--map-label); }
 .hero-copy > p { max-width: 34ch; color: #e1d8c9; font-size: clamp(1rem, 1.65vw, 1.22rem); margin-bottom: 1.7rem; }
 .room-home { --rule: #fff2cb88; scrollbar-color: var(--map-label) var(--ink); }
@@ -670,7 +671,7 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 @keyframes waypoint-light { from { transform: scale(.96); opacity: .8; } 70%, to { transform: scale(1.28); opacity: 0; } }
 .atlas-return { position: fixed; z-index: 3; bottom: var(--dock-inset); left: 50%; transform: translateX(-50%); }
 .atlas-return a { display: flex; gap: .55rem; align-items: center; min-height: 44px; padding: .6rem 1.2rem; border-radius: 2rem; border: 1px solid #c18d69; background: #101921; color: #f4ebdc; box-shadow: 0 3px 12px #0004; }
-.kingdom-scroll { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .65rem; color: var(--map-label); }
+.kingdom-scroll { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .65rem; color: var(--home-accent-text); }
 .kingdom-scroll svg { color: var(--map-label); animation: scroll-nudge 2s ease-in-out infinite; }
 @keyframes scroll-nudge { 50% { transform: translateY(4px); } }
 .atlas-clouds { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; background: #dce1e0; animation: cloud-veil 2s ease-in-out both; }
