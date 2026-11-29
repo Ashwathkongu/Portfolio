@@ -561,6 +561,32 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   color: #fff2cb;
   text-align: center;
 }
+.landmark::before {
+  content: '';
+  position: absolute;
+  bottom: -.55rem;
+  width: 58%;
+  height: .65rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #38221299, transparent 72%);
+  pointer-events: none;
+}
+.landmark-marker {
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  transform-origin: center bottom;
+  animation: landmark-rise .64s cubic-bezier(.2,.78,.32,1) calc(var(--arrival, 0s) + var(--order) * .09s) backwards,
+    landmark-bob 3s ease-in-out var(--delay) infinite;
+  animation-composition: replace, add;
+}
+[data-journey="enter-map"] .atlas, [data-journey="cross"] .atlas { --arrival: 1s; }
+.landmark:focus-visible .landmark-marker { animation: none; }
+@keyframes landmark-rise {
+  from { opacity: 0; transform: perspective(18rem) translateY(.85rem) rotateX(-68deg) scale(.5); }
+  65% { opacity: 1; transform: translateY(-.45rem) scale(1.07); }
+  to { opacity: 1; transform: none; }
+}
 .landmark-about { --x: 21%; --y: 33%; --delay: -.8s; }
 .landmark-skills { --x: 79%; --y: 32%; --delay: -1.7s; }
 .landmark-projects { --x: 50%; --y: 59%; --delay: -.25s; }
@@ -577,7 +603,6 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   background: radial-gradient(circle at 35% 25%, #70543a, #272827 72%);
   box-shadow: inset 0 0 0 2px #8d693e, 0 2px 3px #3c2c21, 0 0 14px #ffd77bae;
   font-size: clamp(1.95rem, 3.8vmin, 2.5rem);
-  animation: landmark-bob 3s ease-in-out var(--delay) infinite;
 }
 .landmark-medal::before {
   content: '';
