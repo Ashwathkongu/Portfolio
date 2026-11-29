@@ -495,9 +495,10 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   .exhibit-details[data-expanded="false"] .tags span:nth-child(n+3) { display: none; }
 }
 .filters { margin-bottom: 1.3rem; }
-.plaques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; animation: plaque-in .25s ease-out; }
+.plaques { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; animation: plaque-in .25s ease-out; }
 @keyframes plaque-in { from { opacity: .55; transform: translateY(4px); } }
 .plaque {
+  grid-column: span 2;
   border: 1px solid #a48768;
   outline: 1px solid #a4876850;
   outline-offset: -5px;
@@ -505,15 +506,21 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   box-shadow: .24rem .38rem .65rem #3f2e241a;
   padding: clamp(1rem, 2.5vw, 1.8rem);
 }
-.plaque h3 { font-size: clamp(1.65rem, 2.75vw, 2.35rem); }
+.plaque h3 { font-size: clamp(1.45rem, 2.1vw, 1.95rem); }
 .plaque > p:last-child { margin-top: .55rem; }
-.plaque:first-child:nth-last-child(7) { grid-column: span 2; }
-
-@media (min-width: 1100px) {
-  .plaques { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.plaque[data-featured] {
+  grid-column: span 3;
+  padding: clamp(1.35rem, 3vw, 2.5rem);
+  border-color: #896439;
+  outline-color: #b08b59;
+}
+.plaque[data-featured] h3 { font-size: clamp(2rem, 3.5vw, 3rem); }
+@media (min-width: 851px) {
+  .plaque:nth-child(3n):nth-last-child(2) { grid-column: 2 / span 2; }
 }
 @media (max-width: 850px) {
   .plaques { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plaque, .plaque[data-featured] { grid-column: auto; }
   .hero h1 { font-size: clamp(4.55rem, 10vw, 6rem); }
 }
 @media (max-width: 670px) {
@@ -534,12 +541,13 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   .exhibit-copy { margin: -.25rem .5rem 0; }
 
 }
+@media (max-width: 600px) {
+  .plaques { grid-template-columns: 1fr; }
+}
 @media (max-width: 440px) {
   .gallery-brand { gap: .42rem; font-size: 1.15rem; }
   .monogram { width: 2.1rem; height: 2.1rem; font-size: 1.18rem; }
   .hero-portrait img { object-position: 50% 38%; }
-  .plaques { grid-template-columns: 1fr; }
-  .plaque:first-child:nth-last-child(7) { grid-column: auto; }
   .room-achievements .section-heading h2 { font-size: clamp(2.85rem, 11.1vw, 3.5rem); }
 }
 @media (prefers-reduced-motion: reduce) {

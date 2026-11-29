@@ -5,6 +5,7 @@ const featuredAchievement = {
   title: 'Secured 1st Prize in Hybrid Coding Streak',
   description: 'Top recognition for excellence in competitive coding with exceptional problem-solving skills and consistent performance.',
   badge: '1ST PRIZE',
+  featured: true,
 }
 
 const otherAchievements = [
@@ -12,6 +13,7 @@ const otherAchievements = [
     title: 'Smart India Hackathon Finalist',
     description: 'Recognized finalist in prestigious national-level hackathon for innovative problem-solving.',
     badge: 'FINALIST',
+    featured: true,
   },
   {
     title: 'Runner Up in Thinkathon 2k26',
@@ -57,7 +59,7 @@ export default function Achievements() {
         onClick={(event) => { setFilter(name); event.currentTarget.focus() }}>{name}</button>)}
     </div>
     <ul className="plaques" key={filter}>
-      {entries.map((entry) => <li key={entry.title} className="plaque">
+      {entries.map((entry) => <li key={entry.title} className="plaque" data-featured={entry.featured || undefined}>
         <p className="plate-label">{entry.badge}</p>
         <h3>{entry.title}</h3>
         <p>{entry.description}</p>
