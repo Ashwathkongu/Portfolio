@@ -1,195 +1,178 @@
-import { motion } from 'framer-motion'
-import { FaBriefcase, FaTrophy, FaCalendar, FaArrowRight } from 'react-icons/fa'
+import SectionHeading from '../components/SectionHeading'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 
-const Experience = () => {
-  const experiences = [
-    {
-      type: 'job',
-      title: 'Frontend Developer',
-      company: 'Pranav Techy',
-      location: 'Remote',
-      duration: 'Jan 2026 - Mar 2026',
-      startDate: '2026-01',
-      responsibilities: [
-        'Developed a responsive frontend application using React.js with Vite',
-        'Leveraged fast build tools and HMR for efficient development',
-        'Implemented modular components and maintained code quality using ESLint',
-        'Optimized performance and developer workflow with modern tooling',
-      ],
-      highlights: ['React.js', 'Vite', 'HMR', 'ESLint'],
-      icon: FaBriefcase,
-      accentColor: 'from-blue-500 to-cyan-500',
-    },
-    {
-      type: 'achievement',
-      title: 'Smart India Hackathon Finalist',
-      company: 'National Level Hackathon',
-      location: 'India',
-      duration: 'Sept 2025 - Nov 2025',
-      startDate: '2025-09',
-      responsibilities: [
-        'Developed a frontend application for offline gamified learning for rural students',
-        'Added chapter-wise quizzes, unit assessments, and multilingual support',
-        'Designed for scalability and usability',
-        'Built for low-spec devices and poor internet connectivity',
-        'Included teacher dashboard and student progress/test assignment features',
-      ],
-      highlights: ['Gamified Learning', 'Multilingual Support', 'Low-spec Optimization', 'Dashboard Design'],
-      icon: FaTrophy,
-      accentColor: 'from-slate-300 to-white',
-    },
-  ]
+const experiences = [
+  {
+    title: 'MERN Stack',
+    company: 'Tekriq Technologies',
+    location: 'Remote',
+    duration: 'Apr 2026 - Jul 2026',
+    responsibilities: [
+      'I built a responsive interior design website with a public interface for visitors and a separate workspace for administrators',
+      'Behind those interfaces, I used Node.js, Express, and MongoDB to manage project details, site content, and customer enquiries',
+      'I connected the enquiry form to email through SMTP and integrated a chatbot using the Groq API so visitors could ask questions directly on the site',
+    ],
+    highlights: ['React', 'Node.js', 'Express.js', 'MongoDB', 'SMTP', 'Groq API'],
+  },
+  {
+    title: 'Frontend Developer',
+    company: 'Pranav Techy',
+    location: 'Remote',
+    duration: 'Jan 2026 - Mar 2026',
+    responsibilities: [
+      'I built a responsive React frontend and organized the interface into reusable components so I could update individual parts of a page independently',
+      'I used Vite’s hot module replacement to see layout and component changes in the browser as I worked',
+      'I also used ESLint to catch code issues during development and worked on the build tooling to keep the feedback cycle short',
+    ],
+    highlights: ['React.js', 'Vite', 'HMR', 'ESLint'],
+  },
+  {
+    title: 'Smart India Hackathon Finalist',
+    company: 'National Level Hackathon',
+    location: 'India',
+    duration: 'Sept 2025 - Nov 2025',
+    responsibilities: [
+      'I built the frontend for a gamified learning platform that rural students could use offline on low-spec devices',
+      'Students could practise one chapter at a time with quizzes, then take a unit assessment covering several chapters. I added multilingual support to make those activities accessible in more than one language',
+      'For teachers, I built a dashboard to track student progress and assign tests. Across both views, I focused on keeping the interface usable when internet access was unreliable',
+    ],
+    highlights: ['Gamified Learning', 'Multilingual Support', 'Low-spec Optimization', 'Dashboard Design'],
+  },
+]
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
+const segments = Array.from({ length: 16 }, (_, index) => index)
+
+export default function Experience() {
+  const [page, setPage] = useState(0)
+  const [direction, setDirection] = useState(1)
+  const [turning, setTurning] = useState(null)
+  const role = experiences[page]
+  const spread = page
+  const spreadCount = experiences.length
+
+  function turn(step) {
+    const next = page + step
+    if (!experiences[next]) return
+    setDirection(step)
+    setPage(next)
   }
 
-  const itemVariants = {
-    hidden: { opacity: 0, x: -50 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 0.6 },
-    },
+  function turnSpread(step) {
+    const target = spread + step
+    if (turning || target < 0 || target >= spreadCount) return
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTurning({ from: spread, step })
+    }
+    setPage(target)
   }
 
-  return (
-    <section
-      id="experience"
-      className="relative min-h-screen py-20 px-4 sm:px-6 lg:px-8 flex items-center bg-transparent text-brand-text-primary -mb-px overflow-hidden"
-    >
-      {/* Section transition gradient overlay */}
-      <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-white/[0.01] via-white/[0.005] to-transparent pointer-events-none" />
-      {/* Background effects */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-40 left-1/3 w-96 h-96 bg-gradient-to-br from-blue-500/8 to-transparent rounded-full blur-3xl" />
-        <div className="absolute bottom-32 right-1/4 w-80 h-80 bg-gradient-to-tl from-slate-300/8 to-transparent rounded-full blur-3xl" />
+  const forward = turning?.step === 1
+
+  return <div className="room-inner inset">
+    <SectionHeading label="Work & collaboration">Experience</SectionHeading>
+    <div className="spread-controls" role="group" aria-label="Book spreads">
+      <button className="button" type="button" aria-label="Previous spread" aria-disabled={!!turning || spread === 0}
+        onClick={() => turnSpread(-1)}><FiArrowLeft aria-hidden="true" /></button>
+      <p role="status">Spread {spread + 1} of {spreadCount}</p>
+      <button className="button" type="button" aria-label="Next spread" aria-disabled={!!turning || spread === spreadCount - 1}
+        onClick={() => turnSpread(1)}><FiArrowRight aria-hidden="true" /></button>
+    </div>
+    <div className="book" role="region" aria-label="Experience diary" onKeyDown={(event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault()
+        turn(event.key === 'ArrowLeft' ? -1 : 1)
+      }
+    }}>
+      <div className="diary-controls">
+        <button className="button" type="button" aria-disabled={page === 0} onClick={() => turn(-1)} aria-label="Previous page"><FiArrowLeft aria-hidden="true" /></button>
+        <p role="status" aria-label={`Page ${page + 1} of ${experiences.length}, ${role.title}`}>Page {page + 1} of {experiences.length}</p>
+        <button className="button" type="button" aria-disabled={page === experiences.length - 1} onClick={() => turn(1)} aria-label="Next page"><FiArrowRight aria-hidden="true" /></button>
       </div>
-
-      <div className="max-w-4xl w-full mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          viewport={{ margin: '-50px' }}
-          className="mb-8 sm:mb-12 md:mb-20 text-center"
-        >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black mb-4 sm:mb-6 leading-tight">
-            Work <span className="bg-gradient-to-r from-brand-accent to-blue-600 bg-clip-text text-transparent">Experience</span>
-          </h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ margin: '-50px' }}
-            className="w-24 h-1.5 bg-gradient-to-r from-brand-accent to-blue-600 rounded-full mx-auto mb-6"
-            style={{ transformOrigin: 'center' }}
-          />
-        </motion.div>
-
-        {/* Timeline Container */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ margin: '-100px' }}
-          className="space-y-4 sm:space-y-6 md:space-y-8"
-        >
-          {experiences.map((exp, index) => {
-            const IconComponent = exp.icon
-            return (
-              <motion.div
-                key={index}
-                variants={itemVariants}
-                className="relative"
-              >
-                {/* Timeline Line and Marker */}
-                <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-accent via-brand-accent/50 to-transparent ml-3 sm:ml-7" />
-                <div className={`absolute left-0 top-4 sm:top-8 w-8 h-8 sm:w-16 sm:h-16 rounded-full bg-transparent border-2 border-blue-500 flex items-center justify-center hover:bg-brand-surface-raised/40 hover:border-brand-accent transition-all duration-300 group`}>
-                  <IconComponent className={`text-lg sm:text-2xl text-brand-text-primary group-hover:text-brand-accent transition-colors duration-300`} />
-                </div>
-
-                {/* Content Card */}
-                <motion.div
-                  whileHover={{ y: -4, x: 8 }}
-                  className="ml-12 sm:ml-24 md:ml-32 portfolio-card-lg portfolio-card-hover"
-                >
-                  {/* Header */}
-                  <div className="mb-3 sm:mb-4">
-                    <div className="flex items-start justify-between mb-1 sm:mb-2">
-                      <div>
-                        <h3 className="text-lg sm:text-xl md:text-2xl font-black text-brand-text-primary mb-0.5 sm:mb-1">
-                          {exp.title}
-                        </h3>
-                        <p className="text-base sm:text-lg text-brand-accent font-semibold">
-                          {exp.company}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Meta Information */}
-                    <div className="flex flex-wrap gap-2 sm:gap-4 text-xs sm:text-sm text-brand-text-muted mt-2 sm:mt-3">
-                      <div className="flex items-center gap-2">
-                        <FaCalendar className="text-brand-accent" size={14} />
-                        <span>{exp.duration}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-brand-text-muted">•</span>
-                        <span>{exp.location}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="border-t border-blue-500/50 my-3 sm:my-4" />
-
-                  {/* Responsibilities */}
-                  <div className="mb-4 sm:mb-6">
-                    <p className="text-xs font-bold text-brand-accent uppercase tracking-wider mb-2 sm:mb-3">
-                      {exp.type === 'job' ? 'Responsibilities' : 'Achievements'}
-                    </p>
-                    <ul className="space-y-2 sm:space-y-3">
-                      {exp.responsibilities.map((item, idx) => (
-                        <motion.li
-                          key={idx}
-                          initial={{ opacity: 0, x: -10 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          transition={{ delay: idx * 0.05 }}
-                          viewport={{ once: true }}
-                          className="flex gap-2 sm:gap-3 text-brand-text-secondary text-xs sm:text-sm leading-relaxed"
-                        >
-                          <FaArrowRight className="text-brand-accent flex-shrink-0 mt-1" size={12} />
-                          <span>{item}</span>
-                        </motion.li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Key Highlights */}
-                  <div className="flex flex-wrap gap-2 pt-4 border-t border-blue-500/30">
-                    {exp.highlights.map((highlight, idx) => (
-                      <motion.span
-                        key={idx}
-                        whileHover={{ scale: 1.05 }}
-                        className="px-3 py-1 text-xs font-semibold rounded-full bg-brand-accent/10 border border-blue-500 text-brand-accent"
-                      >
-                        {highlight}
-                      </motion.span>
-                    ))}
-                  </div>
-                </motion.div>
-              </motion.div>
-            )
-          })}
-        </motion.div>
-      </div>
-    </section>
-  )
+      <article key={role.title} className="book-page" data-right={false}
+        style={{ '--page-turn': `${direction * -82}deg` }} data-turned={page !== 0 || direction < 0}>
+        <RoleDetails entry={role} />
+        <div className="diary-contributions"><Contributions entry={role} /></div>
+      </article>
+      <article className="book-page spread-contributions" data-right={true}>
+        <Contributions entry={role} />
+      </article>
+      {turning && <div className="book-turn" data-forward={forward} aria-hidden="true">
+        <div className="book-page book-turn-still" data-right={!forward}>
+          {forward ? <RoleDetails entry={experiences[turning.from]} /> : <Contributions entry={experiences[turning.from]} />}
+        </div>
+        <TurningSheet forward={forward} onDone={setTurning}
+          front={forward ? <Contributions entry={experiences[turning.from]} /> : <RoleDetails entry={experiences[turning.from]} />}
+          back={forward ? <RoleDetails entry={role} /> : <Contributions entry={role} />} />
+      </div>}
+    </div>
+  </div>
 }
 
-export default Experience
+function TurningSheet({ forward, front, back, onDone }) {
+  const sheet = useRef(null)
+
+  useLayoutEffect(() => {
+    const surface = sheet.current
+    const strips = Array.from(surface.children)
+    const side = forward ? 1 : -1
+    const start = performance.now()
+    let frame
+
+    function draw(now) {
+      const progress = Math.min(1, (now - start) / 920)
+      const eased = progress * progress * (3 - 2 * progress)
+      const bend = Math.sin(Math.PI * eased) * .95
+      const width = surface.clientWidth / strips.length
+      let x = 0
+      let z = 0
+
+      strips.forEach((strip, index) => {
+        const angle = Math.PI * eased + bend * ((index + .5) / strips.length - .5)
+        strip.style.transform = `translate3d(${side * x}px, 0, ${z}px) rotateY(${-side * angle}rad)`
+        strip.style.setProperty('--paper-shade', String(Math.abs(Math.sin(angle)) * .19))
+        strip.style.zIndex = String(Math.round(z + 1000))
+        x += Math.cos(angle) * width
+        z += Math.sin(angle) * width
+      })
+
+      if (progress < 1) frame = requestAnimationFrame(draw)
+      else onDone(null)
+    }
+
+    draw(start)
+    return () => cancelAnimationFrame(frame)
+  }, [forward, onDone])
+
+  return <div className="book-turn-sheet" ref={sheet} style={{ '--segments': segments.length }}>
+    {segments.map((index) => {
+      const column = forward ? index : segments.length - 1 - index
+      return <div className="book-turn-strip" key={index}>
+        <div className="book-turn-face" style={{ '--column': column }}>
+          <div className="book-page" data-right={forward}>{front}</div>
+        </div>
+        <div className="book-turn-face book-turn-back" style={{ '--column': segments.length - 1 - column }}>
+          <div className="book-page" data-right={!forward}>{back}</div>
+        </div>
+      </div>
+    })}
+  </div>
+}
+
+function RoleDetails({ entry }) {
+  return <>
+    <p className="plate-label">{entry.duration}</p>
+    <h3>{entry.title}</h3>
+    <p className="organization">{entry.company} · {entry.location}</p>
+  </>
+}
+
+function Contributions({ entry }) {
+  return <>
+    <h4 className="contribution-heading">Contribution</h4>
+    <div className="floral-rule" aria-hidden="true"><span>✿</span></div>
+    <ul>{entry.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul>
+    <div className="tags">{entry.highlights.map((skill) => <span key={skill}>{skill}</span>)}</div>
+  </>
+}
