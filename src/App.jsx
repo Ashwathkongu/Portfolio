@@ -31,6 +31,8 @@ export default function App() {
 
   function navigate(hash, push = true) {
     if (destination.current === hash) return
+    const from = roomFor(destination.current)
+    const to = roomFor(hash)
     destination.current = hash
     clearTimeout(swapTimer.current)
     if (push && readHash() !== hash) window.history.pushState(null, '', '#' + hash)
@@ -39,8 +41,10 @@ export default function App() {
       setCloudPass(0)
       arrive()
     } else {
-      setCloudPass(current => current + 1)
-      swapTimer.current = setTimeout(arrive, 680)
+      const direction = from === 'home' && to === 'map' ? 'enter-map'
+        : from === 'map' && to === 'home' ? 'leave-map' : 'cross'
+      setCloudPass(current => ({ key: (current?.key || 0) + 1, direction }))
+      swapTimer.current = setTimeout(arrive, 1000)
     }
   }
 
@@ -77,35 +81,45 @@ export default function App() {
   }
 
   const atBottom = () => panel.current.scrollHeight - panel.current.clientHeight - panel.current.scrollTop <= 2
+  const scrollTarget = () => {
+    if (id === 'home' && atBottom()) return 'map'
+    if (id === 'map' && panel.current.scrollTop <= 1) return 'home'
+    return null
+  }
   function onWheel(event) {
-    if (id !== 'home' || event.ctrlKey || event.deltaY <= Math.abs(event.deltaX) || !atBottom()) return
+    const target = scrollTarget()
+    if (!target || event.ctrlKey) return
+    const delta = target === 'home' ? -event.deltaY : event.deltaY
+    if (delta <= Math.abs(event.deltaX)) return
     const now = performance.now()
     if (now - wheel.current.time > 180) wheel.current.total = 0
     wheel.current.time = now
-    wheel.current.total += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? panel.current.clientHeight : 1)
-    if (wheel.current.total >= 48) navigate('map')
+    wheel.current.total += delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? panel.current.clientHeight : 1)
+    if (wheel.current.total >= 48) navigate(target)
   }
 
-  return <div className="gallery" onClick={follow}>
+  return <div className="gallery" data-journey={cloudPass?.direction} onClick={follow}>
     {id === 'home' && <header className="gallery-header"><a href="#home" className="gallery-brand"><span className="monogram" aria-hidden="true">AN</span>Ashwath Nagarajan</a></header>}
     <main className="stage">
       <section key={id} ref={panel} className={'room-scroll room-' + id} id={id} aria-labelledby="room-title" tabIndex={-1}
         onScroll={event => { if (id === 'map') mapPosition.current.top = event.currentTarget.scrollTop }}
         onWheel={onWheel}
-        onTouchStart={event => { touch.current = id === 'home' && atBottom() && event.touches.length === 1 ? event.touches[0] : null }}
+        onTouchStart={event => { touch.current = scrollTarget() && event.touches.length === 1 ? event.touches[0] : null }}
         onTouchCancel={() => { touch.current = null }}
         onTouchEnd={event => {
           const start = touch.current
           touch.current = null
           if (!start || event.touches.length) return
           const end = event.changedTouches[0]
-          if (start.clientY - end.clientY > Math.max(55, Math.abs(start.clientX - end.clientX))) navigate('map')
+          const target = scrollTarget()
+          const travel = target === 'home' ? end.clientY - start.clientY : start.clientY - end.clientY
+          if (target && travel > Math.max(55, Math.abs(start.clientX - end.clientX))) navigate(target)
         }}>
         <Room />
       </section>
 
     </main>
-    {!!cloudPass && <div key={cloudPass} aria-hidden="true" className="atlas-clouds" onAnimationEnd={event => {
+    {!!cloudPass && <div key={cloudPass.key} aria-hidden="true" className="atlas-clouds" onAnimationEnd={event => {
       if (event.animationName === 'cloud-veil') setCloudPass(0)
     }} />}
     {id !== 'home' && <nav className="atlas-return" aria-label="Portfolio">

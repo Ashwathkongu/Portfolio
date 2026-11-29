@@ -115,7 +115,7 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 .hero-copy { padding-left: clamp(0rem, 2vw, 2rem); }
 .hero-copy { position: relative; width: min(60%, 44rem); }
 .hero .section-heading { margin-bottom: 1.3rem; }
-.hero h1 { font-family: 'Almendra', Georgia, serif; font-weight: 600; font-size: clamp(4.8rem, 9vw, 8.6rem); line-height: .88; font-style: normal; }
+.hero h1 { font-family: 'Almendra', Georgia, serif; font-weight: 400; font-size: clamp(4.8rem, 9vw, 8.6rem); line-height: .88; font-style: normal; }
 .hero h1 span { display: block; color: var(--copper); }
 .hero .eyebrow { color: var(--copper); margin-bottom: 1.5rem; }
 .hero-copy > p { max-width: 34ch; color: #e1d8c9; font-size: clamp(1rem, 1.65vw, 1.22rem); margin-bottom: 1.7rem; }
@@ -456,6 +456,8 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 .project-illustration {
   grid-column: 1 / 3;
   grid-row: 1;
+  width: 80%;
+  justify-self: end;
   margin: 0;
   padding: clamp(.8rem, 2vw, 1.8rem);
   padding-bottom: .45rem;
@@ -481,7 +483,7 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 .exhibit-links a { display: inline-flex; align-items: center; gap: .4rem; }
 .exhibit-copy .text-link { margin-top: .55rem; font-weight: 600; }
 .exhibit-summary, .exhibit-copy .exhibit-toggle { display: none; }
-@media (max-width: 670px), (max-height: 760px) {
+@media (max-width: 670px), (max-width: 900px) and (max-height: 760px) {
   .exhibit-copy .exhibit-toggle { display: inline-flex; align-items: center; min-height: 44px; }
   .exhibit-details[data-expanded="false"] .exhibit-summary { display: block; margin-bottom: .75rem; }
   .exhibit-details[data-expanded="false"] .exhibit-full,
@@ -523,7 +525,7 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   .profile-portrait { grid-row: 1; justify-self: center; width: min(75vw, 15rem); }
   .about-details { grid-template-columns: 1fr; }
   .exhibit { display: block; }
-  .project-illustration { padding-bottom: 1.25rem; }
+  .project-illustration { margin-inline: auto; padding-bottom: 1.25rem; }
   .exhibit-copy { margin: -.65rem .5rem 0; }
 
 }
@@ -568,13 +570,13 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(2.8rem, 5.7vmin, 4rem);
+  width: clamp(3.4rem, 7vmin, 5rem);
   aspect-ratio: 1;
   border: 2px solid #f2c57e;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 25%, #70543a, #272827 72%);
   box-shadow: inset 0 0 0 2px #8d693e, 0 2px 3px #3c2c21, 0 0 14px #ffd77bae;
-  font-size: clamp(1.55rem, 3vmin, 2rem);
+  font-size: clamp(1.95rem, 3.8vmin, 2.5rem);
   animation: landmark-bob 3s ease-in-out var(--delay) infinite;
 }
 .landmark-medal::before {
@@ -591,7 +593,7 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
   border-radius: .22rem;
   background: #202629f5;
   box-shadow: 0 2px 6px #33251966;
-  font: 400 clamp(.98rem, 2vmin, 1.4rem)/1.1 var(--serif);
+  font: 400 clamp(1.18rem, 2.45vmin, 1.75rem)/1.1 var(--serif);
 }
 .landmark:is(:hover,:focus-visible) .landmark-medal { animation-play-state: paused; color: white; box-shadow: 0 0 1.3rem #ffe0a1; }
 @keyframes landmark-bob { 0%, 70%, 100% { transform: translateY(0); } 35% { transform: translateY(-5px); } }
@@ -601,10 +603,16 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 .kingdom-scroll { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .65rem; color: var(--copper); }
 .kingdom-scroll svg { animation: scroll-nudge 2s ease-in-out infinite; }
 @keyframes scroll-nudge { 50% { transform: translateY(4px); } }
-.atlas-clouds { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; background: #dce1e0; animation: cloud-veil 2.05s ease-in-out both; }
-.atlas-clouds::before, .atlas-clouds::after { content: ''; position: absolute; inset: -35% -55%; background: url('/atlas/cloud-bank.webp') center / 85% 100% no-repeat; animation: cloud-drift 2.05s ease-in-out both; }
+.atlas-clouds { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; background: #dce1e0; animation: cloud-veil 3s ease-in-out both; }
+.atlas-clouds::before, .atlas-clouds::after { content: ''; position: absolute; inset: -35% -55%; background: url('/atlas/cloud-bank.webp') center / 85% 100% no-repeat; animation: cloud-drift 3s ease-in-out both; }
 .atlas-clouds::after { scale: -1 -1; background-size: 100% 85%; animation-delay: .08s; }
-@keyframes cloud-veil { 0%,100% { opacity: 0; } 31%,55% { opacity: 1; } }
+[data-journey="enter-map"] .atlas { animation: atlas-approach 2s cubic-bezier(.18,.62,.28,1) both; }
+[data-journey="leave-map"] .atlas { animation: atlas-retreat 1s ease-in both; }
+[data-journey="leave-map"] .atlas-clouds::before,
+[data-journey="leave-map"] .atlas-clouds::after { animation-direction: reverse; }
+@keyframes atlas-approach { from { transform: scale(.83); } to { transform: scale(1); } }
+@keyframes atlas-retreat { from { transform: scale(1); } to { transform: scale(.83); } }
+@keyframes cloud-veil { 0%,100% { opacity: 0; } 32%,62% { opacity: 1; } }
 @keyframes cloud-drift { from { transform: translateX(-30%); } 42% { transform: translateX(-4%); } 58% { transform: translateX(2%); } to { transform: translateX(36%); } }
 @media (max-aspect-ratio: 4/5) {
   .atlas-terrain { background-image: url('/atlas/kingdom-portrait.webp'); }
