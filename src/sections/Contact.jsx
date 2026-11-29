@@ -34,14 +34,5 @@ export default function Contact() {
       <li><FiGithub aria-hidden="true" /><a href="https://github.com/AshwathNagarajan">GitHub</a></li>
       <li><FiLinkedin aria-hidden="true" /><a href="https://linkedin.com/in/ashwath-nagarajan-ad31">LinkedIn</a></li>
     </ul>
-    <details className="compose">
-      <summary>Write an email</summary>
-      <form onSubmit={compose}>
-        <label>Name<input name="name" autoComplete="name" required /></label>
-        <label>Email<input name="email" type="email" autoComplete="email" required /></label>
-        <label>Message<textarea name="message" rows="4" required /></label>
-        <button className="button primary">Open email draft</button>
-      </form>
-    </details>
   </section>
 }
