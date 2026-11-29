@@ -52,15 +52,15 @@ h1:focus, h2:focus, h3:focus, .room-scroll:focus { outline: none; }
   position: relative;
   z-index: 2;
 }
-.gallery-header { min-height: 4.2rem; border-bottom: 1px solid #dba38338; }
+.gallery-header { min-height: 4.2rem; border-bottom: 1px solid #fff2cb38; }
 .gallery-brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .65rem; font: 400 clamp(1.2rem, 2vw, 1.65rem)/1 var(--serif); }
 .monogram {
   display: inline-grid;
   place-items: center;
   width: 2.6rem;
   height: 2.6rem;
-  border: 1px solid #dba38388;
-  color: var(--map-gold);
+  border: 1px solid #fff2cb88;
+  color: var(--map-label);
   font: italic 1.45rem var(--serif);
 }
 .stage { grid-row: 2; overflow: hidden; isolation: isolate; position: relative; background: #231d19; }
@@ -118,16 +118,19 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 .hero-copy { position: relative; width: min(60%, 44rem); }
 .hero .section-heading { margin-bottom: 1.3rem; }
 .hero h1 { font-family: 'Almendra', Georgia, serif; font-weight: 400; font-size: clamp(4.8rem, 9vw, 8.6rem); line-height: .88; font-style: normal; }
-.hero h1 span { display: block; color: var(--map-gold); }
-.hero .eyebrow { color: var(--map-gold); margin-bottom: 1.5rem; }
-.hero .eyebrow::after { background: var(--copper); }
+.hero h1 span { display: block; color: var(--map-label); }
+.hero .eyebrow { color: var(--map-label); margin-bottom: 1.5rem; }
+.hero .eyebrow::after { background: var(--map-label); }
 .hero-copy > p { max-width: 34ch; color: #e1d8c9; font-size: clamp(1rem, 1.65vw, 1.22rem); margin-bottom: 1.7rem; }
-.hero .primary { color: var(--map-label); background: #202629; border-color: var(--copper); }
+.room-home { --rule: #fff2cb88; scrollbar-color: var(--map-label) var(--ink); }
+.room-home :focus-visible, .gallery-header :focus-visible { outline-color: var(--map-label); }
+.hero .button:hover { background: #fff2cb18; }
+.hero .primary { color: var(--map-label); background: #202629; border-color: var(--map-label); }
 .hero .primary:hover { background: #354044; }
 .hero .text-link { padding-inline: .4rem; }
 .hero-socials { display: flex; gap: .25rem; margin-top: .55rem; }
-.hero-socials a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--copper); }
-.hero-socials a:hover { background: #dba38318; }
+.hero-socials a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--map-label); }
+.hero-socials a:hover { background: #fff2cb18; }
 .hero-portrait {
   overflow: hidden;
   position: sticky;
@@ -147,7 +150,7 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 }
 .hero-portrait::before {
   z-index: 1;
-  background: linear-gradient(100deg, transparent 30%, #ffd0a628 53%, transparent 65%);
+  background: linear-gradient(100deg, transparent 30%, #fff2cb28 53%, transparent 65%);
   animation: sweep .85s ease-out both;
 }
 @keyframes sweep { from { transform: translateX(-43%); opacity: 0; } 40% { opacity: 1; } to { transform: translateX(35%); opacity: 0; } }
@@ -640,8 +643,8 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 @keyframes waypoint-light { from { transform: scale(.96); opacity: .8; } 70%, to { transform: scale(1.28); opacity: 0; } }
 .atlas-return { position: fixed; z-index: 3; bottom: var(--dock-inset); left: 50%; transform: translateX(-50%); }
 .atlas-return a { display: flex; gap: .55rem; align-items: center; min-height: 44px; padding: .6rem 1.2rem; border-radius: 2rem; border: 1px solid #c18d69; background: #101921; color: #f4ebdc; box-shadow: 0 3px 12px #0004; }
-.kingdom-scroll { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .65rem; color: var(--map-gold); }
-.kingdom-scroll svg { color: var(--copper); animation: scroll-nudge 2s ease-in-out infinite; }
+.kingdom-scroll { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .65rem; color: var(--map-label); }
+.kingdom-scroll svg { color: var(--map-label); animation: scroll-nudge 2s ease-in-out infinite; }
 @keyframes scroll-nudge { 50% { transform: translateY(4px); } }
 .atlas-clouds { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; background: #dce1e0; animation: cloud-veil 2s ease-in-out both; }
 .atlas-clouds::before, .atlas-clouds::after { content: ''; position: absolute; inset: -35% -55%; background: url('/atlas/cloud-bank.webp') center / 85% 100% no-repeat; animation: cloud-drift 2s ease-in-out both; }
