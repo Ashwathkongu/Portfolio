@@ -53,7 +53,7 @@ h1:focus, h2:focus, h3:focus, .room-scroll:focus { outline: none; }
   z-index: 2;
 }
 .gallery-header { min-height: 4.2rem; border-bottom: 1px solid #fff2cb38; }
-.gallery-brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .65rem; font: 400 clamp(1.2rem, 2vw, 1.65rem)/1 var(--serif); }
+.gallery-brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .65rem; font: 400 clamp(1.1rem, 1.8vw, 1.45rem)/1.2 "Cambria Math", "STIX Two Math", serif; font-synthesis: none; }
 .monogram {
   display: inline-grid;
   place-items: center;
@@ -61,7 +61,7 @@ h1:focus, h2:focus, h3:focus, .room-scroll:focus { outline: none; }
   height: 2.6rem;
   border: 1px solid #fff2cb88;
   color: var(--map-label);
-  font: italic 1.45rem var(--serif);
+  font-size: 1.2rem;
 }
 .stage { grid-row: 2; overflow: hidden; isolation: isolate; position: relative; background: #231d19; }
 .room-scroll {

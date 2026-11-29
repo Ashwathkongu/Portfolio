@@ -99,7 +99,12 @@ export default function App() {
   }
 
   return <div className="gallery" data-journey={cloudPass?.direction} onClick={follow}>
-    {id === 'home' && <header className="gallery-header"><a href="#home" className="gallery-brand"><span className="monogram" aria-hidden="true">AN</span>Ashwath Nagarajan</a></header>}
+    {id === 'home' && <header className="gallery-header">
+      <a href="#home" className="gallery-brand" aria-label="Ashwath Nagarajan, Home">
+        <span className="monogram" aria-hidden="true">𝕬𝕹</span>
+        <span aria-hidden="true">𝕬𝖘𝖍𝖜𝖆𝖙𝖍 𝕹𝖆𝖌𝖆𝖗𝖆𝖏𝖆𝖓</span>
+      </a>
+    </header>}
     <main className="stage">
       <section key={id} ref={panel} className={'room-scroll room-' + id} id={id} aria-labelledby="room-title" tabIndex={-1}
         onScroll={event => { if (id === 'map') mapPosition.current.top = event.currentTarget.scrollTop }}
