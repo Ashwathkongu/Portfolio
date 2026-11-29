@@ -9,7 +9,6 @@
 
 :root {
   --map-gold: #f2c57e;
-  --home-accent-text: #744c32;
   --map-label: #fff2cb;
   --ink: #101921;
   --stone: #dfd7c8;
@@ -42,6 +41,7 @@ h1:focus, h2:focus, h3:focus, .room-scroll:focus { outline: none; }
   overflow: hidden;
   background: var(--ink);
 }
+.room-home, .gallery-header { --home-accent: #d9af90; }
 .gallery-header {
   display: flex;
   align-items: center;
@@ -53,15 +53,15 @@ h1:focus, h2:focus, h3:focus, .room-scroll:focus { outline: none; }
   position: relative;
   z-index: 2;
 }
-.gallery-header { min-height: 4.2rem; border-bottom: 1px solid #fff2cb38; }
+.gallery-header { min-height: 4.2rem; border-bottom: 1px solid color-mix(in srgb, var(--home-accent) 22%, transparent); }
 .gallery-brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .65rem; font: 400 clamp(1.1rem, 1.8vw, 1.45rem)/1.2 "Cambria Math", "STIX Two Math", serif; font-synthesis: none; }
 .monogram {
   display: inline-grid;
   place-items: center;
   width: 2.6rem;
   height: 2.6rem;
-  border: 1px solid #fff2cb88;
-  color: var(--home-accent-text);
+  border: 1px solid color-mix(in srgb, var(--home-accent) 53%, transparent);
+  color: var(--home-accent);
   font-size: 1.2rem;
 }
 .stage { grid-row: 2; overflow: hidden; isolation: isolate; position: relative; background: #231d19; }
@@ -119,20 +119,20 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 .hero-copy { position: relative; width: min(60%, 44rem); }
 .hero .section-heading { margin-bottom: 1.3rem; }
 .hero h1 { font-family: 'Almendra', Georgia, serif; font-weight: 400; font-size: clamp(4.8rem, 9vw, 8.6rem); line-height: .88; font-style: normal; }
-.hero h1 span { display: block; color: var(--home-accent-text); }
+.hero h1 span { display: block; color: var(--home-accent); }
 .hero h1 .given-name { color: #efe9de; -webkit-text-stroke: .009em var(--ink); }
-.hero .eyebrow { color: var(--home-accent-text); margin-bottom: 1.5rem; }
-.hero .eyebrow::after { background: var(--map-label); }
+.hero .eyebrow { color: var(--home-accent); margin-bottom: 1.5rem; }
+.hero .eyebrow::after { background: var(--home-accent); }
 .hero-copy > p { max-width: 34ch; color: #e1d8c9; font-size: clamp(1rem, 1.65vw, 1.22rem); margin-bottom: 1.7rem; }
-.room-home { --rule: #fff2cb88; scrollbar-color: var(--map-label) var(--ink); }
-.room-home :focus-visible, .gallery-header :focus-visible { outline-color: var(--map-label); }
-.hero .button:hover { background: #fff2cb18; }
-.hero .primary { color: var(--map-label); background: #202629; border-color: var(--map-label); }
-.hero .primary:hover { background: #354044; }
+.room-home { --rule: color-mix(in srgb, var(--home-accent) 53%, transparent); scrollbar-color: var(--home-accent) var(--ink); }
+.room-home :focus-visible, .gallery-header :focus-visible { outline-color: var(--home-accent); }
+.hero .button:hover { background: color-mix(in srgb, var(--home-accent) 9%, transparent); }
+.hero .primary { color: var(--home-accent); background: #202629; border-color: var(--home-accent); }
+.hero .primary:hover { background: color-mix(in srgb, var(--home-accent) 17%, var(--ink)); }
 .hero .text-link { padding-inline: .4rem; }
 .hero-socials { display: flex; gap: .25rem; margin-top: .55rem; }
-.hero-socials a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--map-label); }
-.hero-socials a:hover { background: #fff2cb18; }
+.hero-socials a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--home-accent); }
+.hero-socials a:hover { background: color-mix(in srgb, var(--home-accent) 9%, transparent); }
 .hero-portrait {
   overflow: hidden;
   position: sticky;
@@ -152,7 +152,7 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 }
 .hero-portrait::before {
   z-index: 1;
-  background: linear-gradient(100deg, transparent 30%, #fff2cb28 53%, transparent 65%);
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--home-accent) 16%, transparent) 53%, transparent 65%);
   animation: sweep .85s ease-out both;
 }
 @keyframes sweep { from { transform: translateX(-43%); opacity: 0; } 40% { opacity: 1; } to { transform: translateX(35%); opacity: 0; } }
@@ -671,8 +671,8 @@ h3 { font: 400 clamp(2rem, 3.7vw, 3.25rem)/1.02 var(--serif); }
 @keyframes waypoint-light { from { transform: scale(.96); opacity: .8; } 70%, to { transform: scale(1.28); opacity: 0; } }
 .atlas-return { position: fixed; z-index: 3; bottom: var(--dock-inset); left: 50%; transform: translateX(-50%); }
 .atlas-return a { display: flex; gap: .55rem; align-items: center; min-height: 44px; padding: .6rem 1.2rem; border-radius: 2rem; border: 1px solid #c18d69; background: #101921; color: #f4ebdc; box-shadow: 0 3px 12px #0004; }
-.kingdom-scroll { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .65rem; color: var(--home-accent-text); }
-.kingdom-scroll svg { color: var(--map-label); animation: scroll-nudge 2s ease-in-out infinite; }
+.kingdom-scroll { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .65rem; color: var(--home-accent); }
+.kingdom-scroll svg { color: var(--home-accent); animation: scroll-nudge 2s ease-in-out infinite; }
 @keyframes scroll-nudge { 50% { transform: translateY(4px); } }
 .atlas-clouds { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; background: #dce1e0; animation: cloud-veil 2s ease-in-out both; }
 .atlas-clouds::before, .atlas-clouds::after { content: ''; position: absolute; inset: -35% -55%; background: url('/atlas/cloud-bank.webp') center / 85% 100% no-repeat; animation: cloud-drift 2s ease-in-out both; }
