@@ -16,6 +16,14 @@ function roomFor(hash) {
   return Object.hasOwn(rooms, id) ? id : 'home'
 }
 
+function landmarkCamera(marker) {
+  const position = getComputedStyle(marker)
+  const zoom = 2.2
+  // Clamp the pan so the viewport stays within the map at every landmark.
+  const offset = axis => Math.max(1 - zoom, Math.min(0, .5 - parseFloat(position.getPropertyValue(axis)) / 100 * zoom)) * 100 + '%'
+  return { '--camera-x': offset('--x'), '--camera-y': offset('--y'), '--camera-scale': zoom }
+}
+
 export default function App() {
   const [route, setRoute] = useState(() => ({ hash: readHash(), serial: 0 }))
   const id = roomFor(route.hash)
@@ -33,6 +41,8 @@ export default function App() {
     if (destination.current === hash) return
     const from = roomFor(destination.current)
     const to = roomFor(hash)
+    const returning = to === 'map' && from !== 'map' && from !== 'home'
+    if (returning) mapPosition.current.landmark = from
     destination.current = hash
     clearTimeout(swapTimer.current)
     if (push && readHash() !== hash) window.history.pushState(null, '', '#' + hash)
@@ -42,20 +52,11 @@ export default function App() {
       arrive()
     } else {
       const direction = from === 'home' && to === 'map' ? 'enter-map'
-        : from === 'map' && to === 'home' ? 'leave-map' : 'cross'
+        : from === 'map' && to === 'home' ? 'leave-map' : returning ? 'return-landmark' : 'cross'
       const marker = panel.current?.id === 'map' && panel.current.querySelector('.landmark-' + to)
-      let camera
-      if (marker) {
-        const terrain = marker.parentElement.getBoundingClientRect()
-        const pin = marker.getBoundingClientRect()
-        const zoom = 2.2
-        // Center the pin without exposing the edges of the artwork.
-        const offset = fraction => Math.max(1 - zoom, Math.min(0, .5 - fraction * zoom)) * 100 + '%'
-        camera = {
-          '--camera-x': offset((pin.left + pin.width / 2 - terrain.left) / terrain.width),
-          '--camera-y': offset((pin.top + pin.height / 2 - terrain.top) / terrain.height),
-          '--camera-scale': zoom,
-        }
+      const camera = marker ? landmarkCamera(marker) : undefined
+      if (camera) {
+        for (const property of Object.keys(camera)) marker.parentElement.style.removeProperty(property)
       }
       setCloudPass(current => ({ key: (current?.key || 0) + 1, direction: camera ? 'landmark' : direction, to, camera }))
       swapTimer.current = setTimeout(arrive, camera ? 1000 : 670)
@@ -75,6 +76,13 @@ export default function App() {
     const section = panel.current
     const alias = ['contact', 'education'].includes(route.hash) && section.querySelector('#' + route.hash)
     const landmark = id === 'map' && mapPosition.current.landmark
+    if (landmark) {
+      const marker = section.querySelector('.landmark-' + landmark)
+      if (marker) {
+        const terrain = marker.parentElement
+        for (const [property, value] of Object.entries(landmarkCamera(marker))) terrain.style.setProperty(property, value)
+      }
+    }
     section.scrollTop = id === 'map' ? mapPosition.current.top : 0
     if (alias) alias.scrollIntoView({ block: 'start' })
     if (route.serial) {
