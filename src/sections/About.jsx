@@ -12,7 +12,7 @@ export default function About() {
         <p>My other projects include a cattle breed detection app that uses YOLOv8 for real-time inference and an offline notes summarizer with quiz generation.</p>
       </div>
       <figure className="profile-portrait">
-        <div className="profile-frame"><img src="/ashwath.jpg" alt="Portrait of Ashwath Nagarajan" /></div>
+        <div className="profile-frame"><img src="/ashwath.webp" alt="Portrait of Ashwath Nagarajan" /></div>
         <svg className="portrait-floral" viewBox="0 0 250 300" fill="none" aria-hidden="true">
           <defs>
             <g id="portrait-sprig">

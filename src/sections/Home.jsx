@@ -4,7 +4,7 @@ import { FiArrowDown, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
 export default function Home() {
   return <div className="hero room-inner">
     <div className="hero-portrait">
-      <img src="/landing-portrait.jpeg" alt="Ashwath Nagarajan standing by a stone wall" fetchPriority="high" />
+      <img src="/landing-portrait.webp" alt="Ashwath Nagarajan standing by a stone wall" fetchPriority="high" />
     </div>
     <div className="hero-copy">
       <SectionHeading as="h1" label="AI & full-stack development">
